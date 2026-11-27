@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { paths, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const c = {
+  fr: {
+    title: 'Le studio', description: 'Tikawa Studio est un studio indépendant de jeux mobiles installé en Mayenne : des jeux courts, lisibles et accessibles, pour jouer en famille.',
+    lead: 'Un studio indépendant installé en Mayenne, qui fait des jeux mobiles pour toute la famille.',
+    blocks: [
+      ['D’où vient Tikawa', ['Tikawa est né d’une envie simple : faire les jeux auxquels on aimerait jouer avec ses parents, ses enfants ou ses grands-parents. Des jeux qui se lancent vite, qui se lisent bien et qui ne réclament ni compte ni abonnement.', 'La tasse à moustache du logo résume l’esprit du studio : un moment tranquille, un peu d’humour, et l’envie de le partager.']],
+      ['Notre façon de faire', ['Chaque jeu est pensé d’abord pour le téléphone : gros boutons, textes en grands caractères, thème clair et thème sombre. Nous suivons les règles d’accessibilité dès la première maquette, pas à la fin.', 'Les jeux sont faits avec Godot, un moteur libre et gratuit. Ils fonctionnent sans connexion dès que c’est possible, et vos parties restent sur votre téléphone.']],
+      ['Publicité et achats', ['Nos jeux sont gratuits. Quand ils affichent de la publicité, un achat unique la retire pour de bon, sans abonnement. Les achats et la publicité personnalisée sont réservés aux joueurs d’au moins 16 ans.']],
+    ],
+    labelTitle: 'Tikawa Games', label: 'Les jeux du studio portent la marque Tikawa Games, avec sa tasse en pixels.',
+  },
+  en: {
+    title: 'The studio', description: 'Tikawa Studio is an independent mobile game studio based in Mayenne, France: short, readable and accessible games to play with family.',
+    lead: 'An independent studio based in Mayenne, France, making mobile games for the whole family.',
+    blocks: [
+      ['Where Tikawa comes from', ['Tikawa started from a simple wish: to make the games you would like to play with your parents, your children or your grandparents. Games that start quickly, read well and need no account or subscription.', 'The moustached cup in the logo sums up the studio: a quiet moment, a little humour, and the wish to share it.']],
+      ['How we work', ['Every game is designed for the phone first: big buttons, large print, light and dark themes. We follow accessibility rules from the very first mock-up, not at the end.', 'The games are made with Godot, a free and open-source engine. They work offline whenever possible, and your games stay on your phone.']],
+      ['Ads and purchases', ['Our games are free. When they show ads, a one-time purchase removes them for good, with no subscription. Purchases and personalised ads are only for players aged 16 and over.']],
+    ],
+    labelTitle: 'Tikawa Games', label: 'The studio’s games carry the Tikawa Games label, with its pixel-art cup.',
+  },
+}[lang];
+---
+<Base lang={lang} title={c.title} description={c.description} altHref={paths.studio[other]} current="studio">
+  <div class="wrap">
+    <header class="page-head h-row"><Logo class="h-logo" /><div><h1>{c.title}</h1><p>{c.lead}</p></div></header>
+    <div class="doc">
+      {c.blocks.map(([h, ps]) => (<><h2>{h}</h2>{(ps as string[]).map((p) => <p>{p}</p>)}</>))}
+      <h2 class="h-row"><Logo kind="games" class="h-logo" /> {c.labelTitle}</h2>
+      <p>{c.label}</p>
+      <p><a class="btn btn-primary" href={paths.games[lang]}>{lang === 'fr' ? 'Voir nos jeux' : 'See our games'}</a></p>
+    </div>
+  </div>
+</Base>

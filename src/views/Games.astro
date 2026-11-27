@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import GameCard from '../components/GameCard.astro';
+import { games } from '../data/games';
+import { paths, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const c = {
+  fr: { title: 'Nos jeux', description: 'Takitik, Wild Wings et Fish & Chill : les jeux mobiles de Tikawa Studio pour Android, iPhone et iPad.', lead: 'Un jeu de pions en équipe, un jeu d’arcade pour sauver des animaux et un jeu de pêche pour souffler. Choisissez votre fiche.' },
+  en: { title: 'Our games', description: 'Takitik, Wild Wings and Fish & Chill: the mobile games of Tikawa Studio for Android, iPhone and iPad.', lead: 'A team game of pawns, an arcade game to rescue animals and a fishing game to unwind. Pick one to learn more.' },
+}[lang];
+---
+<Base lang={lang} title={c.title} description={c.description} altHref={paths.games[other]} current="games">
+  <div class="wrap">
+    <header class="page-head"><h1>{c.title}</h1><p>{c.lead}</p></header>
+    <ul class="game-grid" role="list">
+      {games.map((g, i) => <li><GameCard game={g} lang={lang} headingLevel="h2" eager={i < 2} /></li>)}
+    </ul>
+    <div class="section" />
+  </div>
+</Base>

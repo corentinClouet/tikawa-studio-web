@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { paths } from '../i18n/ui';
+---
+<Base lang="fr" title="Page introuvable" description="Cette page n’existe pas ou a changé d’adresse." altHref="/en/" noindex>
+  <div class="wrap notfound">
+    <Logo />
+    <h1>Cette page s’est renversée.</h1>
+    <p class="lead">La page demandée n’existe pas ou a changé d’adresse.</p>
+    <div class="row">
+      <a class="btn btn-primary" href={paths.home.fr}>Retour à l’accueil</a>
+      <a class="btn btn-ghost" href={paths.home.en} hreflang="en" lang="en">English home page</a>
+    </div>
+  </div>
+</Base>

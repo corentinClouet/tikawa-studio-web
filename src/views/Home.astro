@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import GameCard from '../components/GameCard.astro';
+import { games } from '../data/games';
+import { paths, type Lang } from '../i18n/ui';
+import { site } from '../data/site';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const c = {
+  fr: {
+    title: 'Tikawa Studio',
+    description: 'Tikawa Studio crée des petits jeux mobiles familiaux, lisibles et accessibles : Takitik, Wild Wings et Fish & Chill, pour Android, iPhone et iPad.',
+    eyebrow: 'Studio indépendant de jeux mobiles',
+    h1a: 'Des petits jeux à partager,', h1b: 'comme un café', h1c: 'entre amis.',
+    lead: 'Nous faisons des jeux courts et doux pour Android, iPhone et iPad. On les lance en une seconde, on les lit sans plisser les yeux et on y joue seul ou en famille.',
+    ctaGames: 'Découvrir nos jeux', ctaStudio: 'Le studio',
+    gamesTitle: 'Nos jeux', gamesSub: 'Trois jeux, un même soin : gros boutons, textes lisibles et parties qui se jouent sans se presser.',
+    studioTitle: 'Le studio', studioSub: 'Un petit studio indépendant, en Mayenne, qui fabrique ses jeux avec le moteur libre Godot.',
+    values: [
+      ['Lisible', 'Grands caractères, contrastes élevés, thème clair et sombre. Chaque écran se comprend du premier coup d’œil.'],
+      ['Pour toute la famille', 'Des règles simples, des parties courtes, et des jeux qui se partagent autour de la table comme au téléphone.'],
+      ['Respectueux', 'Pas de compte obligatoire, vos parties restent sur votre téléphone, et la publicité se retire d’un achat unique quand le jeu le propose.'],
+    ],
+    ctaTitle: 'Une question, une idée de jeu ?', ctaText: 'Nous lisons tous les messages, des bugs aux suggestions.', ctaBtn: 'Nous écrire',
+  },
+  en: {
+    title: 'Tikawa Studio',
+    description: 'Tikawa Studio makes small family-friendly mobile games that are easy to read and accessible: Takitik, Wild Wings and Fish & Chill, for Android, iPhone and iPad.',
+    eyebrow: 'Independent mobile game studio',
+    h1a: 'Small games to share,', h1b: 'like a coffee', h1c: 'with friends.',
+    lead: 'We make short, gentle games for Android, iPhone and iPad. They start in a second, read without squinting and play alone or with family.',
+    ctaGames: 'Discover our games', ctaStudio: 'The studio',
+    gamesTitle: 'Our games', gamesSub: 'Three games, the same care: big buttons, readable text and games you play at your own pace.',
+    studioTitle: 'The studio', studioSub: 'A small independent studio in Mayenne, France, building its games with the open-source Godot engine.',
+    values: [
+      ['Readable', 'Large print, strong contrast, light and dark themes. Every screen makes sense at first glance.'],
+      ['For the whole family', 'Simple rules, short games, and games you share around the table as easily as on a phone.'],
+      ['Respectful', 'No account required, your games stay on your phone, and ads go away with a one-time purchase when the game offers it.'],
+    ],
+    ctaTitle: 'A question, a game idea?', ctaText: 'We read every message, from bug reports to suggestions.', ctaBtn: 'Write to us',
+  },
+}[lang];
+const org = {
+  '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url,
+  logo: new URL('/apple-touch-icon.png', site.url).href,
+};
+---
+<Base lang={lang} title={c.title} description={c.description} altHref={paths.home[other]} jsonLd={[org]}>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">{c.eyebrow}</span>
+      <h1>{c.h1a} <em>{c.h1b}</em> {c.h1c}</h1>
+      <p class="lead">{c.lead}</p>
+      <div class="row">
+        <a class="btn btn-primary" href={paths.games[lang]}>{c.ctaGames}</a>
+        <a class="btn btn-ghost" href={paths.studio[lang]}>{c.ctaStudio}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="games-title">
+    <div class="wrap">
+      <div class="h-row">
+        <Logo kind="games" class="h-logo" />
+        <div><h2 id="games-title">{c.gamesTitle}</h2><p class="sub">{c.gamesSub}</p></div>
+      </div>
+      <ul class="game-grid" role="list">
+        {games.map((g, i) => <li><GameCard game={g} lang={lang} eager={i === 0} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="studio-title">
+    <div class="wrap">
+      <div class="h-row">
+        <Logo class="h-logo" />
+        <div><h2 id="studio-title">{c.studioTitle}</h2><p class="sub">{c.studioSub}</p></div>
+      </div>
+      <ul class="values" role="list">
+        {c.values.map(([h, p]) => <li><h3>{h}</h3><p>{p}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta-band">
+        <div><h2 id="cta-title">{c.ctaTitle}</h2><p>{c.ctaText}</p></div>
+        <a class="btn btn-primary" href={paths.contact[lang]}>{c.ctaBtn}</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,431 @@
+import type { ImageMetadata } from 'astro';
+import type { Lang } from '../i18n/ui';
+
+type T = Record<Lang, string>;
+type TList = Record<Lang, string[]>;
+
+export interface Shot {
+  file: string;
+  alt: T;
+}
+
+export interface Game {
+  slug: string;
+  name: string;
+  storeTitle: T;
+  tagline: T;
+  short: T;
+  intro: Record<Lang, string[]>;
+  sections: { title: T; items: TList }[];
+  closing: T;
+  whatsNew: T;
+  highlights: TList;
+  facts: {
+    genre: T;
+    players: T;
+    modes: T;
+    languages: T;
+    rating: T;
+    audience: T;
+    platforms: T;
+    offline: T;
+    ads: T;
+    iap: T;
+    version: string;
+  };
+  status: T;
+  storeUrls: { play: string | null; appStore: string | null };
+  privacyUrl: string | null;
+  dataSafety: T;
+  orientation: 'portrait' | 'landscape';
+  /** Screenshots in each language's folder (src/assets/games/<slug>/<lang>/) or shared folder. */
+  shotsByLang: boolean;
+  shots: Shot[];
+}
+
+// Every picture under src/assets/games, resolved by path.
+const pictures = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/games/**/*.{png,jpg}',
+  { eager: true },
+);
+
+export function picture(path: string): ImageMetadata {
+  const found = pictures[`../assets/games/${path}`];
+  if (!found) throw new Error(`Image introuvable : src/assets/games/${path}`);
+  return found.default;
+}
+
+export const icon = (g: Game) => picture(`${g.slug}/icon.png`);
+export const feature = (g: Game, lang: Lang) =>
+  picture(g.shotsByLang ? `${g.slug}/${lang}/feature.png` : `${g.slug}/feature.png`);
+export const shot = (g: Game, s: Shot, lang: Lang) =>
+  picture(g.shotsByLang ? `${g.slug}/${lang}/${s.file}` : `${g.slug}/${s.file}`);
+
+export const games: Game[] = [
+  {
+    slug: 'takitik',
+    name: 'Takitik',
+    storeTitle: { fr: 'Takitik : pions et cartes', en: 'Takitik: Pawns & Cards' },
+    tagline: { fr: 'Pions et cartes en équipe', en: 'Pawns and cards in teams' },
+    short: {
+      fr: 'Le jeu de pions en équipe, en gros caractères, à jouer en famille.',
+      en: 'The team game of pawns and cards, in large print, to play with family.',
+    },
+    intro: {
+      fr: [
+        "Takitik, c'est le jeu de pions et de cartes en bois des soirées en famille, de la famille des petits chevaux. Deux équipes de deux s'affrontent autour du plateau : chacun pose une carte pour avancer ses pions.",
+        "Le but est de rentrer à la maison les huit pions de son équipe, en s'aidant de son partenaire.",
+      ],
+      en: [
+        'Takitik is the wooden pawns-and-cards game of family evenings, a cousin of the classic race-home board games. Two teams of two face off around the board: on your turn, you play a card to move your pawns.',
+        'The goal is to bring all eight pawns of your team home, with the help of your partner.',
+      ],
+    },
+    sections: [
+      {
+        title: { fr: 'Pensé pour les seniors, et pour jouer avec eux', en: 'Made for seniors, and for playing with them' },
+        items: {
+          fr: ['Gros caractères, gros boutons, cartes faciles à lire', 'Un guide pas à pas pendant la première partie', 'Thème clair ou thème sombre', 'Aucun compte à créer'],
+          en: ['Large print, large buttons, cards that are easy to read', 'A step-by-step guide during your first game', 'Light or dark theme', 'No account to create'],
+        },
+      },
+      {
+        title: { fr: 'Jouez comme vous voulez', en: 'Play the way you like' },
+        items: {
+          fr: [
+            "Contre l'ordinateur, en trois niveaux : facile, normal ou difficile",
+            'À plusieurs sur un seul téléphone : on se le passe, les cartes restent cachées',
+            'En réseau local : toute la famille sur la même partie, chacun sur son téléphone, sur le Wi-Fi de la maison',
+            'À 4 joueurs (2 équipes) ou à 6 joueurs (3 équipes)',
+          ],
+          en: [
+            'Against the computer, at three levels: easy, normal or hard',
+            'Several players on one phone: pass it around, the cards stay hidden',
+            'On the local network: the whole family in the same game, each on their own phone, over the home Wi-Fi',
+            'With 4 players (2 teams) or 6 players (3 teams)',
+          ],
+        },
+      },
+      {
+        title: { fr: 'Les règles de votre région', en: 'The rules of your region' },
+        items: {
+          fr: [
+            'Règles françaises, suisses ou allemandes, et une variante qui se joue avec un jeu de cartes classique, avec ses options maison',
+            "Les règles de votre pays sont choisies d'office et se changent d'un geste",
+            'Les règles complètes sont dans le jeu',
+          ],
+          en: [
+            'French, Swiss or German rules, and a variant played with a classic deck of cards, with its house options',
+            'The rules of your country are picked for you and changed with one tap',
+            'The full rules are in the game',
+          ],
+        },
+      },
+      {
+        title: { fr: 'Et aussi', en: 'And also' },
+        items: {
+          fr: [
+            'Missions du jour, succès et historique de vos parties',
+            'Des pièces à gagner pour décorer le plateau, les pions et votre avatar',
+            'Cinq langues : français, allemand, italien, anglais et espagnol',
+          ],
+          en: [
+            'Daily missions, achievements and the history of your games',
+            'Coins to win to decorate the board, the pawns and your avatar',
+            'Five languages: English, French, German, Italian and Spanish',
+          ],
+        },
+      },
+    ],
+    closing: {
+      fr: 'Le jeu est gratuit, avec des publicités entre les parties. Un achat unique les retire pour de bon. Vos réglages et vos parties restent sur votre téléphone : le jeu n’a ni compte ni serveur.',
+      en: 'The game is free, with ads between games. A one-time purchase removes them for good. Your settings and your games stay on your phone: the game has no account and no server.',
+    },
+    whatsNew: {
+      fr: "Première version de Takitik : jouez contre l'ordinateur, à plusieurs sur un même téléphone ou en réseau local, avec les règles françaises, suisses ou allemandes.",
+      en: 'The first version of Takitik: play against the computer, with several players on one phone or on the local network, with French, Swiss or German rules.',
+    },
+    highlights: {
+      fr: ['Gros caractères', 'Jusqu’à 6 joueurs', 'Wi-Fi de la maison'],
+      en: ['Large print', 'Up to 6 players', 'Home Wi-Fi play'],
+    },
+    facts: {
+      genre: { fr: 'Jeu de société, pions et cartes', en: 'Board game, pawns and cards' },
+      players: { fr: '1 à 6 (4 en 2 équipes, 6 en 3 équipes)', en: '1 to 6 (4 in 2 teams, 6 in 3 teams)' },
+      modes: {
+        fr: "Contre l'ordinateur, à plusieurs sur un téléphone, en réseau local",
+        en: 'Against the computer, several players on one phone, local network',
+      },
+      languages: { fr: 'Français, allemand, italien, anglais, espagnol', en: 'English, French, German, Italian, Spanish' },
+      rating: { fr: 'Classification en cours', en: 'Rating pending' },
+      audience: { fr: 'Adultes et seniors, en famille', en: 'Adults and seniors, with family' },
+      platforms: { fr: 'Android, puis iPhone et iPad', en: 'Android, then iPhone and iPad' },
+      offline: { fr: 'Oui, sans compte ni serveur', en: 'Yes, no account and no server' },
+      ads: { fr: 'Oui, entre les parties', en: 'Yes, between games' },
+      iap: { fr: 'Achat unique « Sans publicité », 2,99 €', en: 'One-time “No ads” purchase, €2.99' },
+      version: '0.1.0',
+    },
+    status: { fr: 'En préparation pour Google Play', en: 'Getting ready for Google Play' },
+    storeUrls: { play: null, appStore: null },
+    // Not online yet (legal-sync publishes it at the next merge): set to https://corentinclouet.github.io/legal/takitik/ once live.
+    privacyUrl: null,
+    dataSafety: {
+      fr: "Le studio ne collecte aucune donnée : pas de compte, tout reste sur votre téléphone. Les publicités (Google AdMob) peuvent utiliser l'adresse IP et des informations sur l'appareil, et l'identifiant publicitaire seulement avec votre accord, à partir de 16 ans. En partie sur le Wi-Fi, votre prénom et votre avatar sont visibles des autres téléphones.",
+      en: 'The studio collects no data: no account, everything stays on your phone. Ads (Google AdMob) may use the IP address and device information, and the advertising ID only with your consent, from age 16. In a Wi-Fi game, your first name and avatar are visible to the other phones.',
+    },
+    orientation: 'landscape',
+    // shortcut: cartes des trois variantes en attendant les captures du jeu (tools/store/screenshots.tscn), à remplacer dès qu'elles existent.
+    shotsByLang: false,
+    shots: [
+      { file: 'cartes_toc.png', alt: { fr: 'Les cartes de la variante française : sortir, avancer, reculer de 4, permuter, partager le 7 et le joker', en: 'The French variant cards: leave home, move forward, move back 4, swap, split the 7 and the joker' } },
+      { file: 'cartes_suisses.png', alt: { fr: 'Les cartes de la variante suisse', en: 'The Swiss variant cards' } },
+      { file: 'cartes_allemandes.png', alt: { fr: 'Les cartes de la variante allemande', en: 'The German variant cards' } },
+    ],
+  },
+  {
+    slug: 'wild-wings',
+    name: 'Wild Wings',
+    storeTitle: { fr: 'Wild Wings : Sky Animals', en: 'Wild Wings: Sky Animals' },
+    tagline: { fr: 'Déployez vos ailes, sauvez vos compagnons', en: 'Spread your wings, rescue your friends' },
+    short: {
+      fr: 'Vos compagnons sont en cage : sauvez-les à travers 14 mondes, jusqu’à l’espace.',
+      en: 'Your friends are caged: rescue them across 14 worlds, all the way to space.',
+    },
+    intro: {
+      fr: [
+        'Vos amis de la ferme et des quatre coins du monde ont été capturés et enfermés dans des cages. Vous seul pouvez les libérer : déployez vos ailes et volez à leur secours, de la ferme jusqu’à l’espace.',
+        'Touchez l’écran pour battre des ailes, passez entre les obstacles et foncez dans les cages pour libérer vos compagnons. Facile à comprendre, difficile à lâcher.',
+      ],
+      en: [
+        'Your friends from the farm and from all over the world have been caught and locked in cages. Only you can set them free: spread your wings and fly to the rescue, from the farm all the way to space.',
+        'Tap to flap your wings, squeeze between the obstacles and fly into the cages to free your friends. Easy to learn, hard to put down.',
+      ],
+    },
+    sections: [
+      {
+        title: { fr: 'Libérez vos compagnons', en: 'Free your friends' },
+        items: {
+          fr: [
+            'Dans chaque monde, des animaux attendent derrière les barreaux : caisse en bois à la ferme, barreaux de glace dans la neige, bulle dans l’océan, rayons d’énergie dans l’espace',
+            'Foncez dedans, la cage éclate et votre ami rejoint la boutique : avec vos pièces, vous pourrez ensuite voler avec lui',
+          ],
+          en: [
+            'In every world, animals are waiting behind bars: a wooden crate on the farm, ice bars in the snow, a bubble in the ocean, energy beams in space',
+            'Fly into it, the cage bursts and your friend joins your shop: with your coins, you can then fly with it',
+          ],
+        },
+      },
+      {
+        title: { fr: '14 mondes, chacun avec son piège', en: '14 worlds, each with its own trap' },
+        items: {
+          fr: [
+            'Ferme, forêt d’automne, rivière, neige, marais, jungle, forêt de champignons, savane, désert, plage, océan, ville, lave, et l’espace sans fin',
+            'Rafales, cascades, blizzard qui ralentit, bulles du marais, champignons qui font rebondir, lave qui jaillit des portes',
+            'Dans l’espace, les dangers de tous les mondes reviennent par surprise, encore plus forts',
+          ],
+          en: [
+            'Farm, autumn forest, river, snow, swamp, jungle, mushroom forest, savanna, desert, beach, ocean, city, lava, and endless space',
+            'Gusts, waterfalls, a blizzard that slows you down, swamp bubbles, bouncy mushrooms, lava bursting out of the gates',
+            'In space, the dangers of every world come back by surprise, even stronger',
+          ],
+        },
+      },
+      {
+        title: { fr: 'Plus de 200 compagnons', en: 'Over 200 companions' },
+        items: {
+          fr: [
+            'Cochon, vache, mouton, puis ours, pingouin, crocodile, lion, dauphin, dragon, chat astronaute, tous dessinés en petits cubes',
+            'Chaque animal a sa version en or à gagner, et chaque famille sa compétence (moins de vent, plus de pièces, aimant plus fort) qui progresse en volant',
+            'Chapeaux et lunettes pour habiller vos compagnons',
+          ],
+          en: [
+            'Pig, cow, sheep, then bear, penguin, crocodile, lion, dolphin, dragon, astro cat, all drawn in tiny cubes',
+            'Every animal has a golden version to win, and every family has its skill (less wind, more coins, a stronger magnet) that ranks up as you fly',
+            'Hats and glasses to dress up your companions',
+          ],
+        },
+      },
+      {
+        title: { fr: 'Des cadeaux chaque jour', en: 'Gifts every day' },
+        items: {
+          fr: [
+            'La carte des îles : voyez combien d’animaux vous avez libérés dans chaque monde et repartez de celui de votre choix',
+            'Roue de la chance, coffres en bois, en argent et en or, défis du jour et de la semaine',
+            'Diamants rares, ralenti, aimant à pièces, pièces x2 et bouclier pour aller plus loin',
+            'Succès à débloquer, record à battre et score à partager avec vos amis',
+          ],
+          en: [
+            'The island map: see how many animals you freed in each world and start again from the one you choose',
+            'Lucky wheel, wooden, silver and golden chests, daily and weekly challenges',
+            'Rare diamonds, slow motion, coin magnet, double coins and shield to go further',
+            'Achievements to unlock, a record to beat and a score to share with your friends',
+          ],
+        },
+      },
+    ],
+    closing: {
+      fr: 'Gratuit, sans compte et hors ligne, sur téléphone, tablette ou pliable, en portrait. Les vidéos publicitaires servent à continuer une partie, doubler vos gains, repartir d’un monde déjà atteint, changer de mission ou essayer un animal. Un achat unique « Premium » (à partir de 16 ans) supprime toutes les publicités.',
+      en: 'Free, no account and offline, on phone, tablet or foldable, in portrait. Ad videos let you continue a run, double your winnings, start from a world you already reached, swap a mission or try an animal. A one-time “Premium” purchase (for players aged 16 and over) removes all ads.',
+    },
+    whatsNew: {
+      fr: 'Première version de Wild Wings : vos compagnons sont en cage, volez à leur secours à travers 14 mondes. Lave qui jaillit des portes, effets surprises dans l’espace, plus de 200 animaux à libérer, roue de la chance, coffres, défis du jour et diamants.',
+      en: 'First release of Wild Wings: your friends are caged, fly to the rescue across 14 worlds. Lava bursting out of the gates, surprise effects in space, over 200 animals to free, lucky wheel, chests, daily challenges and diamonds.',
+    },
+    highlights: {
+      fr: ['14 mondes', '200 compagnons', 'Hors ligne'],
+      en: ['14 worlds', '200 companions', 'Offline'],
+    },
+    facts: {
+      genre: { fr: 'Arcade', en: 'Arcade' },
+      players: { fr: '1 joueur', en: 'Single player' },
+      modes: { fr: 'Parties courtes à un doigt, en portrait', en: 'Short one-finger runs, in portrait' },
+      languages: { fr: 'Français, anglais', en: 'English, French' },
+      rating: { fr: 'PEGI 3', en: 'PEGI 3' },
+      audience: { fr: 'Tout public, à partir de 13 ans', en: 'Everyone, ages 13 and up' },
+      platforms: { fr: 'Android (téléphone, tablette, pliable)', en: 'Android (phone, tablet, foldable)' },
+      offline: { fr: 'Oui, sans compte', en: 'Yes, no account' },
+      ads: { fr: 'Oui, surtout des vidéos facultatives contre des bonus', en: 'Yes, mostly optional videos for bonuses' },
+      iap: { fr: 'Achat unique « Premium » sans publicité, 4,99 €', en: 'One-time ad-free “Premium” purchase, €4.99' },
+      version: '0.1.0',
+    },
+    status: { fr: 'En test sur Google Play', en: 'In testing on Google Play' },
+    storeUrls: { play: null, appStore: null },
+    privacyUrl: 'https://corentinclouet.github.io/legal/wild-wings/',
+    dataSafety: {
+      fr: 'Le studio ne collecte aucune donnée et le jeu n’a pas de compte. Les publicités (Google AdMob) s’adaptent à la tranche d’âge indiquée au premier lancement. Les rappels facultatifs sont gérés par le téléphone.',
+      en: 'The studio collects no data and the game has no account. Ads (Google AdMob) adapt to the age range given at first launch. Optional reminders are handled by the phone.',
+    },
+    orientation: 'portrait',
+    shotsByLang: true,
+    shots: [
+      { file: '1_rescue.jpg', alt: { fr: 'Le cochon volant fonce dans une cage pour libérer un compagnon', en: 'The flying pig rushes into a cage to free a companion' } },
+      { file: '2_worlds.jpg', alt: { fr: 'Aperçu des mondes, de la ferme à l’espace', en: 'Overview of the worlds, from the farm to space' } },
+      { file: '3_map.jpg', alt: { fr: 'La carte des îles avec les animaux libérés dans chaque monde', en: 'The island map with the animals freed in each world' } },
+      { file: '4_lava.jpg', alt: { fr: 'Le monde de lave et ses portes qui crachent du feu', en: 'The lava world and its fire-spitting gates' } },
+      { file: '5_shop.jpg', alt: { fr: 'La boutique des compagnons en petits cubes', en: 'The shop of cube-drawn companions' } },
+      { file: '6_wheel.jpg', alt: { fr: 'La roue de la chance et ses cadeaux du jour', en: 'The lucky wheel and its daily gifts' } },
+    ],
+  },
+  {
+    slug: 'fish-and-chill',
+    name: 'Fish & Chill',
+    storeTitle: { fr: 'Fish & Chill : pêche détente', en: 'Fish & Chill: Cozy Fishing' },
+    tagline: { fr: 'Posez la hache, prenez la canne', en: 'Put down the axe, pick up the rod' },
+    short: {
+      fr: 'Pêche détente en pixel art : 10 lieux, 102 espèces, une histoire et des légendes.',
+      en: 'Cozy pixel-art fishing: 10 places, 102 species, a story and legends.',
+    },
+    intro: {
+      fr: [
+        'Après des années à abattre des arbres, votre bûcheron range sa hache. Odette, la plus grande pêcheuse de la vallée, vous a laissé sa cabane, sa canne en bambou et son carnet : dix lieux, dix gardiens à rencontrer, et une légende, l’Esprit du lac.',
+        'Maintenez pour viser, relâchez pour lancer, ferrez quand ça mord et moulinez sans casser la ligne. Une pêche douce et facile, pensée pour se détendre.',
+      ],
+      en: [
+        'After years of felling trees, your lumberjack puts the axe away. Odette, the greatest angler in the valley, has left you her cabin, her bamboo rod and her notebook: ten places, ten keepers to meet, and a legend, the Spirit of the Lake.',
+        'Hold to aim, release to cast, strike when it bites and reel in without snapping the line. Gentle, easy fishing, made to unwind.',
+      ],
+    },
+    sections: [
+      {
+        title: { fr: '10 lieux vivants', en: '10 living places' },
+        items: {
+          fr: [
+            'La ferme, la forêt d’automne, le marais, le lac alpin, la jungle, la vallée des cerisiers, le lac du volcan, l’océan, l’oasis et la banquise',
+            'Chaque lieu change du matin à la nuit, avec sa musique et ses bruits de nature',
+            'Des bateaux, une montgolfière ou une baleine passent au loin, et des visiteurs viennent vous saluer sur le ponton',
+          ],
+          en: [
+            'The farm, the autumn forest, the swamp, the alpine lake, the jungle, the cherry blossom valley, the volcano lake, the ocean, the oasis and the ice floe',
+            'Each place changes from morning to night, with its own music and nature sounds',
+            'Boats, a hot-air balloon or a whale pass in the distance, and visitors come to say hello on the jetty',
+          ],
+        },
+      },
+      {
+        title: { fr: '102 espèces à découvrir', en: '102 species to discover' },
+        items: {
+          fr: [
+            'Gardons, koïs, truites, piranhas, espadons, mais aussi dauphins, tortues, manchots, morses, crocodiles, requins et même une baleine',
+            'Les plus gros demandent une meilleure canne, un fil plus solide et le bon appât',
+          ],
+          en: [
+            'Roach, koi, trout, piranhas, swordfish, but also dolphins, turtles, penguins, walruses, crocodiles, sharks and even a whale',
+            'The biggest ones need a better rod, a stronger line and the right bait',
+          ],
+        },
+      },
+      {
+        title: { fr: 'Météo et événements', en: 'Weather and events' },
+        items: {
+          fr: [
+            'Pluie, orage, vent, brume, neige, pleine lune, étoiles filantes, arcs-en-ciel et frénésies',
+            'Certaines créatures ne se montrent que dans ces moments-là',
+          ],
+          en: [
+            'Rain, storms, wind, mist, snow, full moon, shooting stars, rainbows and feeding frenzies',
+            'Some creatures only show up at those moments',
+          ],
+        },
+      },
+      {
+        title: { fr: 'Personnages, boutique et carnet', en: 'Characters, shop and notebook' },
+        items: {
+          fr: [
+            'Dix bûcherons et bûcheronnes au choix : classique, trappeur, vieux loup, costaud ou nordique',
+            'Cannes, fils, appâts, bouchons et compagnons (chat ou chien)',
+            'Remplissez votre carnet et battez vos records',
+          ],
+          en: [
+            'Ten lumberjacks to choose from: classic, trapper, old wolf, strongman or nordic',
+            'Rods, lines, baits, floats and companions (cat or dog)',
+            'Fill your notebook and beat your records',
+          ],
+        },
+      },
+    ],
+    closing: {
+      fr: 'Gratuit, sans connexion obligatoire, pensé pour se détendre. Contient des publicités, dont des vidéos facultatives pour des bonus.',
+      en: 'Free, no connection required, made to unwind. Contains ads, including optional videos for bonuses.',
+    },
+    whatsNew: {
+      fr: 'Le jeu se prépare pour sa sortie : dix lieux, 102 espèces et l’histoire d’Odette sont déjà là.',
+      en: 'The game is getting ready for release: ten places, 102 species and Odette’s story are already in.',
+    },
+    highlights: {
+      fr: ['10 lieux', '102 espèces', 'Pêche détente'],
+      en: ['10 places', '102 species', 'Cozy fishing'],
+    },
+    facts: {
+      genre: { fr: 'Occasionnel, pêche', en: 'Casual, fishing' },
+      players: { fr: '1 joueur', en: 'Single player' },
+      modes: { fr: 'Histoire et pêche libre, en paysage', en: 'Story and free fishing, in landscape' },
+      languages: { fr: 'Français', en: 'French' },
+      rating: { fr: 'Classification en cours', en: 'Rating pending' },
+      audience: { fr: 'Tout public, à partir de 13 ans', en: 'Everyone, ages 13 and up' },
+      platforms: { fr: 'Android, iPhone et iPad', en: 'Android, iPhone and iPad' },
+      offline: { fr: 'Oui, sans connexion obligatoire', en: 'Yes, no connection required' },
+      ads: { fr: 'Oui, dont des vidéos facultatives', en: 'Yes, including optional videos' },
+      iap: { fr: 'Aucun', en: 'None' },
+      version: '0.8.2',
+    },
+    status: { fr: 'En préparation pour les stores', en: 'Getting ready for the stores' },
+    storeUrls: { play: null, appStore: null },
+    privacyUrl: null,
+    dataSafety: {
+      fr: 'Pas de compte obligatoire. Les publicités passent par Google AdMob. La politique de confidentialité détaillée sera publiée avec le jeu.',
+      en: 'No account required. Ads are served by Google AdMob. The detailed privacy policy will be published with the game.',
+    },
+    orientation: 'landscape',
+    shotsByLang: false,
+    shots: [
+      { file: '01_02_idle.png', alt: { fr: 'Le bûcheron pêche au bout du ponton, au calme', en: 'The lumberjack fishing at the end of the jetty, in the quiet' } },
+      { file: '03_07_prise.png', alt: { fr: 'Une belle prise sortie de l’eau', en: 'A fine catch pulled out of the water' } },
+      { file: '04_09_carte.png', alt: { fr: 'La carte des dix lieux de pêche', en: 'The map of the ten fishing places' } },
+      { file: '06_18_banquise_nuit.png', alt: { fr: 'La banquise de nuit, sous les étoiles', en: 'The ice floe at night, under the stars' } },
+      { file: '07_19_ocean_baleine.png', alt: { fr: 'L’océan avec une baleine au loin', en: 'The ocean with a whale in the distance' } },
+      { file: '08_21_cerisiers_matin.png', alt: { fr: 'La vallée des cerisiers au petit matin', en: 'The cherry blossom valley in the early morning' } },
+    ],
+  },
+];
+
+export const findGame = (slug: string) => games.find((g) => g.slug === slug);

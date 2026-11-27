@@ -1,0 +1,157 @@
+---
+import { Image, Picture, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import GameCard from '../components/GameCard.astro';
+import StoreButtons from '../components/StoreButtons.astro';
+import Gallery from '../components/Gallery.astro';
+import { games, icon, feature, type Game } from '../data/games';
+import { paths, gamePath, ui, type Lang } from '../i18n/ui';
+import { site } from '../data/site';
+
+interface Props { lang: Lang; game: Game; }
+const { lang, game: g } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const f = g.facts;
+const L = {
+  fr: {
+    home: 'Accueil', about: 'À propos du jeu', news: 'Nouveautés', info: 'Informations',
+    safety: 'Sécurité des données', policy: 'Lire la politique de confidentialité', policySoon: 'La politique de confidentialité sera publiée avec le jeu.',
+    support: 'Assistance', supportText: 'Une question, un souci dans le jeu ? Écrivez-nous, nous répondons à chaque message.', write: 'Contacter le studio',
+    others: 'Nos autres jeux', dev: 'Tikawa Studio', free: 'Gratuit',
+    labels: { version: 'Version', genre: 'Catégorie', rating: 'Classification', players: 'Joueurs', modes: 'Modes de jeu', languages: 'Langues', audience: 'Public', platforms: 'Plateformes', offline: 'Hors ligne', ads: 'Publicités', iap: 'Achats intégrés', dev: 'Développeur' },
+    quick: { price: 'Prix', rating: 'Classification', players: 'Joueurs', languages: 'Langues' },
+    statusNote: 'Le jeu n’est pas encore en vente : les liens des stores apparaîtront ici à sa sortie.',
+    beforeRelease: 'avant sortie',
+  },
+  en: {
+    home: 'Home', about: 'About this game', news: 'What’s new', info: 'Information',
+    safety: 'Data safety', policy: 'Read the privacy policy', policySoon: 'The privacy policy will be published with the game.',
+    support: 'Support', supportText: 'A question, a problem in the game? Write to us, we answer every message.', write: 'Contact the studio',
+    others: 'Our other games', dev: 'Tikawa Studio', free: 'Free',
+    labels: { version: 'Version', genre: 'Category', rating: 'Rating', players: 'Players', modes: 'Game modes', languages: 'Languages', audience: 'Audience', platforms: 'Platforms', offline: 'Offline', ads: 'Ads', iap: 'In-app purchases', dev: 'Developer' },
+    quick: { price: 'Price', rating: 'Rating', players: 'Players', languages: 'Languages' },
+    statusNote: 'The game is not on sale yet: the store links will appear here at launch.',
+    beforeRelease: 'pre-release',
+  },
+}[lang];
+const lb = L.labels;
+const info: [string, string][] = [
+  [lb.genre, f.genre[lang]], [lb.rating, f.rating[lang]], [lb.players, f.players[lang]], [lb.modes, f.modes[lang]],
+  [lb.languages, f.languages[lang]], [lb.audience, f.audience[lang]], [lb.platforms, f.platforms[lang]],
+  [lb.offline, f.offline[lang]], [lb.ads, f.ads[lang]], [lb.iap, f.iap[lang]],
+  [lb.version, `${f.version} (${L.beforeRelease})`], [lb.dev, L.dev],
+];
+const langCount = f.languages[lang].split(',').length;
+const quick: [string, string][] = [
+  [L.quick.price, L.free], [L.quick.rating, f.rating[lang].replace(/ \(.*\)/, '')],
+  [L.quick.players, f.players[lang].split(' (')[0]], [L.quick.languages, String(langCount)],
+];
+const others = games.filter((o) => o.slug !== g.slug);
+const og = await getImage({ src: feature(g, lang), format: 'png', width: 1024 });
+const iconPng = await getImage({ src: icon(g), format: 'png', width: 512 });
+const ld = [
+  {
+    '@context': 'https://schema.org', '@type': ['VideoGame', 'SoftwareApplication'], name: g.name,
+    alternateName: g.storeTitle[lang], description: g.short[lang], url: new URL(gamePath(lang, g.slug), site.url).href,
+    image: new URL(iconPng.src, site.url).href, genre: f.genre[lang], applicationCategory: 'GameApplication',
+    operatingSystem: f.platforms[lang], inLanguage: lang, softwareVersion: f.version,
+    author: { '@type': 'Organization', name: site.name, url: site.url },
+    publisher: { '@type': 'Organization', name: site.name, url: site.url },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: L.home, item: new URL(paths.home[lang], site.url).href },
+      { '@type': 'ListItem', position: 2, name: t.nav.games, item: new URL(paths.games[lang], site.url).href },
+      { '@type': 'ListItem', position: 3, name: g.name, item: new URL(gamePath(lang, g.slug), site.url).href },
+    ],
+  },
+];
+---
+<Base lang={lang} title={g.storeTitle[lang]} description={g.short[lang]} altHref={gamePath(other, g.slug)}
+  current="games" image={og.src} jsonLd={ld}>
+  <div class="wrap">
+    <nav class="crumbs" aria-label={t.breadcrumb}>
+      <ol>
+        <li><a href={paths.home[lang]}>{L.home}</a></li>
+        <li><a href={paths.games[lang]}>{t.nav.games}</a></li>
+        <li><span aria-current="page">{g.name}</span></li>
+      </ol>
+    </nav>
+
+    <div class="app-banner">
+      <Picture src={feature(g, lang)} formats={['avif', 'webp']} alt="" widths={[640, 1024]} sizes="(min-width: 1120px) 1120px, 100vw" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="app-head">
+      <Image src={icon(g)} alt={lang === 'fr' ? `Icône de ${g.name}` : `${g.name} icon`} width={256} height={256} class="app-head__icon" loading="eager" />
+      <div class="app-head__info">
+        <h1>{g.name}</h1>
+        <p class="app-head__store-title">{g.storeTitle[lang]}</p>
+        <p class="app-head__dev">{L.dev}</p>
+        <ul class="chips" aria-label={lang === 'fr' ? 'En bref' : 'At a glance'}>
+          <li class="chip">{f.genre[lang]}</li>
+          <li class="chip">{f.rating[lang]}</li>
+          <li class="chip">{L.free}</li>
+        </ul>
+      </div>
+    </div>
+    <StoreButtons game={g} lang={lang} />
+    <p class="status-note"><strong>{g.status[lang]}.</strong> {L.statusNote}</p>
+
+    <dl class="quick-facts">
+      {quick.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+    </dl>
+
+    <Gallery game={g} lang={lang} />
+
+    <div class="app-body">
+      <div>
+        <section class="prose" aria-labelledby="about">
+          <h2 id="about">{L.about}</h2>
+          <p class="lead">{g.tagline[lang]}.</p>
+          {g.intro[lang].map((p) => <p>{p}</p>)}
+          {g.sections.map((s) => (
+            <>
+              <h3>{s.title[lang]}</h3>
+              <ul>{s.items[lang].map((it) => <li>{it}</li>)}</ul>
+            </>
+          ))}
+          <p>{g.closing[lang]}</p>
+        </section>
+        <section class="news" aria-labelledby="news">
+          <h2 id="news">{L.news}</h2>
+          <p>{g.whatsNew[lang]}</p>
+        </section>
+      </div>
+
+      <aside aria-label={L.info}>
+        <section class="panel" aria-labelledby="info">
+          <h2 id="info">{L.info}</h2>
+          <dl class="info-list">
+            {info.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+        </section>
+        <section class="panel" aria-labelledby="safety">
+          <h2 id="safety">{L.safety}</h2>
+          <p>{g.dataSafety[lang]}</p>
+          <p>{g.privacyUrl
+            ? <a href={g.privacyUrl} rel="noopener">{L.policy}<span class="sr-only"> ({g.name})</span></a>
+            : <span class="muted">{L.policySoon}</span>}</p>
+        </section>
+        <section class="panel" aria-labelledby="support">
+          <h2 id="support">{L.support}</h2>
+          <p>{L.supportText}</p>
+          <p><a class="btn btn-ghost" href={paths.contact[lang]}>{L.write}</a></p>
+        </section>
+      </aside>
+    </div>
+
+    <section class="other-games section" aria-labelledby="others">
+      <h2 id="others">{L.others}</h2>
+      <ul class="game-grid" role="list">
+        {others.map((o) => <li><GameCard game={o} lang={lang} /></li>)}
+      </ul>
+    </section>
+  </div>
+</Base>

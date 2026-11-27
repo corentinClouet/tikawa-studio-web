@@ -1,0 +1,30 @@
+---
+import Logo from './Logo.astro';
+import ThemeSwitch from './ThemeSwitch.astro';
+import { ui, paths, type Lang, type PageKey } from '../i18n/ui';
+interface Props { lang: Lang; current?: PageKey; altHref: string; }
+const { lang, current, altHref } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const links: { key: PageKey; label: string }[] = [
+  { key: 'games', label: t.nav.games },
+  { key: 'studio', label: t.nav.studio },
+  { key: 'contact', label: t.nav.contact },
+];
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href={paths.home[lang]} aria-label={t.homeLink}>
+      <Logo /> <span>Tikawa Studio</span>
+    </a>
+    <nav class="site-nav" aria-label={t.navLabel}>
+      <ul>
+        {links.map((l) => (
+          <li><a class="nav-link" href={paths[l.key][lang]} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a></li>
+        ))}
+      </ul>
+      <a class="tool-btn" href={altHref} hreflang={other} lang={other} title={t.langSwitchLabel}>{t.langSwitch}</a>
+      <ThemeSwitch lang={lang} />
+    </nav>
+  </div>
+</header>

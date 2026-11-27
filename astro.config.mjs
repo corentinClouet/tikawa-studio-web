@@ -1,0 +1,32 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+
+export default defineConfig({
+  site: 'https://tikawa-studio.fr',
+  trailingSlash: 'always',
+  i18n: {
+    defaultLocale: 'fr',
+    locales: ['fr', 'en'],
+    routing: { prefixDefaultLocale: false },
+  },
+  integrations: [
+    sitemap({ i18n: { defaultLocale: 'fr', locales: { fr: 'fr-FR', en: 'en-US' } } }),
+  ],
+  build: { inlineStylesheets: 'never' },
+  // Keep every font and image as a file: the CSP allows no data: fonts.
+  vite: { build: { assetsInlineLimit: 0 } },
+  security: {
+    // Meta CSP with hashes of the inline scripts and styles Astro emits.
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "font-src 'self'",
+        "base-uri 'self'",
+        "form-action 'none'",
+        "object-src 'none'",
+      ],
+    },
+  },
+});

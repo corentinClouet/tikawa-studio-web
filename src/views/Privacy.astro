@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { paths, gamePath, type Lang } from '../i18n/ui';
+import { games } from '../data/games';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const c = {
+  fr: {
+    title: 'Confidentialité', description: 'Ce que fait le site tikawa-studio.fr de vos données : rien. Ni cookie, ni mesure d’audience, ni traceur.', updated: 'Mise à jour le 27 novembre 2026.',
+    blocks: [
+      ['Ce que le site collecte', ['Rien. Le site tikawa-studio.fr n’utilise ni cookie, ni outil de mesure d’audience, ni publicité, ni traceur. Il ne charge aucune ressource venant d’un autre site : polices et images sont hébergées ici.']],
+      ['Votre choix de thème', ['Si vous passez en mode sombre, ce choix est gardé dans votre navigateur (stockage local) pour la prochaine visite. Il ne quitte jamais votre appareil et vous pouvez l’effacer avec les données du site dans votre navigateur.']],
+      ['L’hébergeur', ['Le site est hébergé par GitHub Pages. Comme tout hébergeur, GitHub peut enregistrer l’adresse IP des visiteurs dans ses journaux techniques, pour la sécurité du service. Voir la déclaration de confidentialité de GitHub.']],
+      ['Les e-mails', ['Si vous nous écrivez, nous gardons votre message et votre adresse le temps de vous répondre et de suivre votre demande, puis nous les supprimons.']],
+      ['Vos droits', ['Vous pouvez demander l’accès, la rectification ou l’effacement de vos données en nous écrivant depuis la page Contact. Vous pouvez aussi saisir la CNIL (cnil.fr).']],
+    ],
+    gamesTitle: 'Et dans les jeux ?', gamesText: 'Chaque jeu a sa propre politique de confidentialité, liée depuis sa fiche :', gh: 'Déclaration de confidentialité de GitHub',
+  },
+  en: {
+    title: 'Privacy', description: 'What tikawa-studio.fr does with your data: nothing. No cookies, no analytics, no trackers.', updated: 'Updated on 27 November 2026.',
+    blocks: [
+      ['What the site collects', ['Nothing. tikawa-studio.fr uses no cookies, no analytics, no ads and no trackers. It loads nothing from other sites: fonts and pictures are hosted here.']],
+      ['Your theme choice', ['If you switch to dark mode, that choice is kept in your browser (local storage) for your next visit. It never leaves your device and you can clear it with the site data in your browser.']],
+      ['The host', ['The site is hosted by GitHub Pages. Like any host, GitHub may record visitors’ IP addresses in its technical logs, for the security of the service. See GitHub’s privacy statement.']],
+      ['E-mails', ['If you write to us, we keep your message and address while we answer and follow up on your request, then we delete them.']],
+      ['Your rights', ['You can ask to access, correct or erase your data by writing to us from the Contact page. You can also contact the French data protection authority, the CNIL (cnil.fr).']],
+    ],
+    gamesTitle: 'What about the games?', gamesText: 'Each game has its own privacy policy, linked from its page:', gh: 'GitHub privacy statement',
+  },
+}[lang];
+---
+<Base lang={lang} title={c.title} description={c.description} altHref={paths.privacy[other]}>
+  <div class="wrap">
+    <header class="page-head"><h1>{c.title}</h1><p>{c.updated}</p></header>
+    <div class="doc">
+      {c.blocks.map(([h, ps]) => (<><h2>{h}</h2>{(ps as string[]).map((p) => <p>{p}</p>)}</>))}
+      <p><a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">{c.gh}</a></p>
+      <h2>{c.gamesTitle}</h2>
+      <p>{c.gamesText}</p>
+      <ul>{games.map((g) => <li><a href={gamePath(lang, g.slug)}>{g.name}</a></li>)}</ul>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,26 @@
+---
+import Logo from './Logo.astro';
+import { ui, paths, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href={paths.home[lang]} aria-label={t.homeLink}><Logo /> <span>Tikawa Studio</span></a>
+      <p>{t.footerTagline}</p>
+    </div>
+    <nav aria-label={t.footerNav}>
+      <h2>{t.footerNav}</h2>
+      <ul>
+        <li><a href={paths.games[lang]}>{t.nav.games}</a></li>
+        <li><a href={paths.studio[lang]}>{t.nav.studio}</a></li>
+        <li><a href={paths.contact[lang]}>{t.nav.contact}</a></li>
+        <li><a href={paths.legal[lang]}>{t.legal}</a></li>
+        <li><a href={paths.privacy[lang]}>{t.privacy}</a></li>
+      </ul>
+    </nav>
+    <p class="copyright">© 2026 Tikawa Studio</p>
+  </div>
+</footer>
