@@ -1,0 +1,20 @@
+---
+// A screenshot in a phone (portrait) or tablet (landscape) frame.
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  kind?: 'phone' | 'tablet';
+  class?: string;
+  eager?: boolean;
+  sizes?: string;
+}
+const { src, alt, kind = 'phone', class: cls = '', eager = false, sizes } = Astro.props;
+const widths = (kind === 'phone' ? [240, 360, 520] : [480, 800, 1200]).filter((w) => w <= src.width);
+const defaultSizes = kind === 'phone' ? '(min-width: 900px) 250px, 40vw' : '(min-width: 900px) 560px, 90vw';
+---
+<div class:list={[kind, cls]}>
+  <Picture src={src} alt={alt} formats={['avif', 'webp']} widths={widths} sizes={sizes ?? defaultSizes}
+    loading={eager ? 'eager' : 'lazy'} decoding="async" />
+</div>

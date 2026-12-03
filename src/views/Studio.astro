@@ -1,41 +1,116 @@
 ---
 import Base from '../layouts/Base.astro';
-import Logo from '../components/Logo.astro';
+import Mascot from '../components/Mascot.astro';
+import PixelMascot from '../components/PixelMascot.astro';
 import { paths, type Lang } from '../i18n/ui';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const other: Lang = lang === 'fr' ? 'en' : 'fr';
 const c = {
   fr: {
-    title: 'Le studio', description: 'Tikawa Studio est un studio indépendant de jeux mobiles installé en Mayenne : des jeux courts, lisibles et accessibles, pour jouer en famille.',
-    lead: 'Un studio indépendant installé en Mayenne, qui fait des jeux mobiles pour toute la famille.',
-    blocks: [
-      ['D’où vient Tikawa', ['Tikawa est né d’une envie simple : faire les jeux auxquels on aimerait jouer avec ses parents, ses enfants ou ses grands-parents. Des jeux qui se lancent vite, qui se lisent bien et qui ne réclament ni compte ni abonnement.', 'La tasse à moustache du logo résume l’esprit du studio : un moment tranquille, un peu d’humour, et l’envie de le partager.']],
-      ['Notre façon de faire', ['Chaque jeu est pensé d’abord pour le téléphone : gros boutons, textes en grands caractères, thème clair et thème sombre. Nous suivons les règles d’accessibilité dès la première maquette, pas à la fin.', 'Les jeux sont faits avec Godot, un moteur libre et gratuit. Ils fonctionnent sans connexion dès que c’est possible, et vos parties restent sur votre téléphone.']],
-      ['Publicité et achats', ['Nos jeux sont gratuits. Quand ils affichent de la publicité, un achat unique la retire pour de bon, sans abonnement. Les achats et la publicité personnalisée sont réservés aux joueurs d’au moins 16 ans.']],
+    title: 'Notre histoire',
+    description: 'Tikawa Studio est un studio indépendant de jeux mobiles installé en Mayenne. Ses jeux s’affichent en gros caractères et se jouent en famille.',
+    eyebrow: 'Le studio',
+    h1: 'Petit studio, grandes tablées.',
+    lead: 'Tikawa Studio est un studio indépendant installé en Mayenne. On y fait des jeux mobiles pour toute la famille, sans se presser.',
+    chapters: [
+      ['Le déclic', [
+        'On voulait jouer ensemble, des petits-enfants aux grands-parents. Sur téléphone, les jeux de société qu’on connaissait avaient des textes minuscules, allaient trop vite ou demandaient un compte avant la première partie.',
+        'Nos jeux démarrent en une seconde et s’affichent en gros caractères. Takitik se joue même à plusieurs, sur un seul téléphone ou sur le Wi-Fi de la maison.',
+      ]],
+      ['Un nom qui sent le café', [
+        'Tikawa vient de « p’tit kawa », un petit café en argot : le moment où l’on pose tout pour souffler un peu. On aimerait que nos parties ressemblent à ça.',
+        'D’où la mascotte : une tasse fumante avec une moustache en guidon et un regard malicieux.',
+      ]],
+      ['Notre façon de faire', [
+        'Chaque jeu est pensé d’abord pour le téléphone, avec de gros boutons, des textes en grands caractères et des contrastes francs dès la première maquette.',
+        'Nos jeux sont faits avec Godot, un moteur libre et gratuit. Ils fonctionnent sans connexion et sans compte, et chaque écran est vérifié dans chaque langue.',
+      ]],
+      ['Gratuit, sans abonnement', [
+        'Quand un jeu affiche de la publicité et propose de la retirer, c’est un achat unique, pour de bon. Les achats et la publicité personnalisée sont réservés aux joueurs d’au moins 16 ans.',
+      ]],
     ],
-    labelTitle: 'Tikawa Games', label: 'Les jeux du studio portent la marque Tikawa Games, avec sa tasse en pixels.',
+    numbersTitle: 'Le studio en quelques chiffres',
+    numbers: [['3', 'jeux en route'], ['0', 'compte à créer'], ['5', 'langues dans Takitik'], ['100 %', 'fait avec Godot']],
+    labelTitle: 'Tikawa Games',
+    label: 'La marque de nos jeux. Son logo reprend la tasse à moustache, en pixel art comme les mondes de Wild Wings et de Fish & Chill.',
+    cta: 'Voir nos jeux',
   },
   en: {
-    title: 'The studio', description: 'Tikawa Studio is an independent mobile game studio based in Mayenne, France: short, readable and accessible games to play with family.',
-    lead: 'An independent studio based in Mayenne, France, making mobile games for the whole family.',
-    blocks: [
-      ['Where Tikawa comes from', ['Tikawa started from a simple wish: to make the games you would like to play with your parents, your children or your grandparents. Games that start quickly, read well and need no account or subscription.', 'The moustached cup in the logo sums up the studio: a quiet moment, a little humour, and the wish to share it.']],
-      ['How we work', ['Every game is designed for the phone first: big buttons, large print, light and dark themes. We follow accessibility rules from the very first mock-up, not at the end.', 'The games are made with Godot, a free and open-source engine. They work offline whenever possible, and your games stay on your phone.']],
-      ['Ads and purchases', ['Our games are free. When they show ads, a one-time purchase removes them for good, with no subscription. Purchases and personalised ads are only for players aged 16 and over.']],
+    title: 'Our story',
+    description: 'Tikawa Studio is an independent mobile game studio based in Mayenne, France. Its games use large print and are made to play with family.',
+    eyebrow: 'The studio',
+    h1: 'Small studio, big tables.',
+    lead: 'Tikawa Studio is an independent studio based in Mayenne, France. We make mobile games for the whole family, and we take our time.',
+    chapters: [
+      ['The spark', [
+        'We wanted to play together, from grandchildren to grandparents. On a phone, the board games we knew had tiny text, moved too fast or asked for an account before the first game.',
+        'Our games start in a second and use large print. Takitik can even be played by several people, on one phone or over the home Wi-Fi.',
+      ]],
+      ['A name that smells of coffee', [
+        'Tikawa comes from “p’tit kawa”, French slang for a little coffee: the moment you put everything down for a short break. We would like our games to feel like that.',
+        'Hence the mascot: a steaming cup with a handlebar moustache and a cheeky look.',
+      ]],
+      ['How we work', [
+        'Every game is designed for the phone first, with big buttons, large print and strong contrast from the very first mock-up.',
+        'Our games are made with Godot, a free and open-source engine. They work offline and without an account, and every screen is checked in every language.',
+      ]],
+      ['Free, no subscription', [
+        'When a game shows ads and offers to remove them, it is a one-time purchase, for good. Purchases and personalised ads are only for players aged 16 and over.',
+      ]],
     ],
-    labelTitle: 'Tikawa Games', label: 'The studio’s games carry the Tikawa Games label, with its pixel-art cup.',
+    numbersTitle: 'The studio in a few numbers',
+    numbers: [['3', 'games on the way'], ['0', 'accounts to create'], ['5', 'languages in Takitik'], ['100%', 'made with Godot']],
+    labelTitle: 'Tikawa Games',
+    label: 'The label for our games. Its logo is the same moustached cup, in pixel art like the worlds of Wild Wings and Fish & Chill.',
+    cta: 'See our games',
   },
 }[lang];
 ---
 <Base lang={lang} title={c.title} description={c.description} altHref={paths.studio[other]} current="studio">
-  <div class="wrap">
-    <header class="page-head h-row"><Logo class="h-logo" /><div><h1>{c.title}</h1><p>{c.lead}</p></div></header>
-    <div class="doc">
-      {c.blocks.map(([h, ps]) => (<><h2>{h}</h2>{(ps as string[]).map((p) => <p>{p}</p>)}</>))}
-      <h2 class="h-row"><Logo kind="games" class="h-logo" /> {c.labelTitle}</h2>
-      <p>{c.label}</p>
-      <p><a class="btn btn-primary" href={paths.games[lang]}>{lang === 'fr' ? 'Voir nos jeux' : 'See our games'}</a></p>
+  <header class="page-head">
+    <div class="decor" aria-hidden="true"></div>
+    <div class="wrap story">
+      <div>
+        <p class="eyebrow">{c.eyebrow}</p>
+        <h1>{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
+      </div>
+      <div class="story__art"><Mascot animated /></div>
     </div>
-  </div>
+  </header>
+
+  <section class="section" aria-label={c.title}>
+    <div class="wrap">
+      <ol class="chapters">
+        {c.chapters.map(([h, ps]) => (
+          <li class="chapter reveal">
+            <div><h2>{h}</h2>{(ps as string[]).map((p) => <p>{p}</p>)}</div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="numbers-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="numbers-title">{c.numbersTitle}</h2></div>
+      <ul class="numbers" role="list">
+        {c.numbers.map(([n, l]) => <li class="reveal"><strong>{n}</strong><span>{l}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="label-title">
+    <div class="wrap">
+      <div class="label-card reveal">
+        <PixelMascot />
+        <div>
+          <h2 id="label-title">{c.labelTitle}</h2>
+          <p>{c.label}</p>
+          <p><a class="btn btn-primary" href={paths.games[lang]}>{c.cta} <span aria-hidden="true">→</span></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
 </Base>

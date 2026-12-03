@@ -1,28 +1,19 @@
 ---
-import { Picture } from 'astro:assets';
+import Device from './Device.astro';
 import { shot, type Game } from '../data/games';
 import type { Lang } from '../i18n/ui';
 interface Props { game: Game; lang: Lang; }
 const { game: g, lang } = Astro.props;
-const label = lang === 'fr' ? `Images de ${g.name}` : `${g.name} pictures`;
+const label = lang === 'fr' ? `Captures de ${g.name}` : `${g.name} screenshots`;
 const hint = lang === 'fr'
-  ? 'Faites défiler horizontalement, ou utilisez les flèches du clavier après avoir sélectionné la galerie.'
-  : 'Scroll sideways, or use the arrow keys once the gallery is selected.';
+  ? 'Faites défiler sur le côté, ou sélectionnez la galerie puis utilisez les flèches du clavier.'
+  : 'Scroll sideways, or select the gallery and use the arrow keys.';
+const kind = g.orientation === 'landscape' ? 'tablet' : 'phone';
 ---
-<section class="gallery-wrap" aria-labelledby="gallery-title">
-  <h2 id="gallery-title" class="sr-only">{label}</h2>
-  <ul class:list={['gallery', { 'is-landscape': g.orientation === 'landscape' }]} tabindex="0" aria-label={label} aria-describedby="gallery-hint">
-    {g.shots.map((s, i) => {
-      const img = shot(g, s, lang);
-      return (
-        <li>
-          <Picture src={img} formats={['avif', 'webp']} alt={s.alt[lang]}
-            widths={[320, 640, 960].filter((w) => w <= img.width)}
-            sizes={g.orientation === 'landscape' ? '(min-width: 720px) 640px, 90vw' : '(min-width: 720px) 260px, 60vw'}
-            loading={i < 2 ? 'eager' : 'lazy'} />
-        </li>
-      );
-    })}
+<section class="gallery" aria-labelledby={`gallery-${g.slug}`}>
+  <h2 id={`gallery-${g.slug}`} class="sr-only">{label}</h2>
+  <ul class="reel" role="list" tabindex="0" aria-label={label} aria-describedby={`hint-${g.slug}`}>
+    {g.shots.map((s) => <li><Device src={shot(g, s, lang)} alt={s.alt[lang]} kind={kind} /></li>)}
   </ul>
-  <p id="gallery-hint" class="gallery-hint">{hint}</p>
+  <p id={`hint-${g.slug}`} class="reel-hint">{hint}</p>
 </section>

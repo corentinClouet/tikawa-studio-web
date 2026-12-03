@@ -1,71 +1,243 @@
-/* Tikawa Studio : jetons du design system v2.0 (Latte par défaut, Espresso au choix).
-   Contrastes vérifiés WCAG 2.2 AA : texte >= 4.5:1, composants >= 3:1. */
-:root, [data-theme="latte"] {
-  color-scheme: light;
-  --bg: #FBF4EA;
-  --surface: #FFFCF7;
-  --raised: #F3E6D5;
-  --text: #2E1F1A;
-  --text-muted: #6B5448;
-  --border: #E6D5C0;
-  --border-strong: #8C7262;
-  --primary: #A64B2A;
-  --on-primary: #FFFFFF;
-  --secondary: #3F6B45;
-  --on-secondary: #FFFFFF;
-  --accent: #F2B84B;
-  --on-accent: #2E1F1A;
-  --link: #8A3A1D;
-  --success: #1F6B45;
-  --warning: #8A5A00;
-  --danger: #B3261E;
-  --info: #1D5BA8;
-  --focus: #2E1F1A;
-  --radius-md: 20px;
-  --font-display: "Fredoka", "Baloo 2", ui-rounded, "Nunito", system-ui, sans-serif;
-  --font-body: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
-[data-theme="espresso"] {
+/* Tikawa Studio : design tokens, deux propositions, chacune en clair et en sombre.
+   Chaque proposition est un jeu de jetons sous [data-ds="…"], et son autre mode un bloc
+   [data-ds="…"][data-theme="…"] qui ne change que les couleurs. Les composants n'utilisent que
+   ces jetons : changer de proposition ou de mode change les valeurs, pas le code.
+   data-theme est posé sur <html> avant l'affichage (src/scripts/inline.ts) : choix gardé, sinon
+   réglage du système. Une fois la proposition choisie, ses deux blocs seuls restent ici
+   (voir README, « Choisir la proposition »).
+   Contrastes vérifiés WCAG 2.2 AA dans les quatre rendus : texte >= 4,5:1 sur bg, bg-alt,
+   surface et pastels ; grands titres en couleur >= 3:1. */
+
+/* 1. Nuit Torréfiée : lueurs caramel et violettes, verre dépoli, titres larges.
+   Sombre par défaut. */
+[data-ds='nuit'] {
   color-scheme: dark;
-  --bg: #1F1511;
-  --surface: #2B1E18;
-  --raised: #3A2A22;
-  --text: #FBF1E4;
-  --text-muted: #D8C3B0;
-  --border: #4A372D;
-  --border-strong: #937866;
-  --primary: #F2A981;
-  --on-primary: #1F1511;
-  --secondary: #9CCB8E;
-  --on-secondary: #1F1511;
-  --accent: #F2C14E;
-  --on-accent: #1F1511;
-  --link: #F7C2A4;
-  --success: #7FD3A0;
-  --warning: #F2C14E;
-  --danger: #FF8D82;
-  --info: #8DBEF5;
-  --focus: #FFFFFF;
-  --radius-md: 20px;
-  --font-display: "Fredoka", "Baloo 2", ui-rounded, "Nunito", system-ui, sans-serif;
-  --font-body: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bg: #0e0a09;
+  --bg-alt: #161010;
+  --surface: #1b1412;
+  --surface-2: #231a17;
+  --ink: #fbefe3;
+  --muted: #c4afa1;
+  --line: rgb(251 239 227 / 0.08);
+  --border-c: rgb(251 239 227 / 0.13);
+  --border-w: 1px;
+  --primary: #ff6a3d;
+  --primary-ink: #170d09;
+  --primary-hover: #ff8457;
+  --primary-text: #ff8457;
+  --accent: #a594ff;
+  --accent-ink: #120c1f;
+  --link: #ffb089;
+  --focus: #ffffff;
+  --header-bg: rgb(14 10 9 / 0.72);
+  --chip-bg: rgb(251 239 227 / 0.06);
+  --inverse-bg: #161010;
+  --inverse-ink: #fbefe3;
+  --store-edge: rgb(255 255 255 / 0.35);
+  --grad-primary: linear-gradient(135deg, #ffb547, #ff5b35);
+  --hl-1: #ffb547;
+  --hl-2: #ff5b35;
+  --hl-3: #a594ff;
+  --glass: rgb(251 239 227 / 0.06);
+  --glass-strong: rgb(27 20 18 / 0.7);
+  --glow-1: rgb(255 110 60 / 0.22);
+  --glow-2: rgb(165 148 255 / 0.16);
+  --grain: 0.35;
+  --shadow-sm: 0 8px 24px rgb(0 0 0 / 0.4);
+  --shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 24px 60px -20px rgb(0 0 0 / 0.8);
+  --shadow-hover: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px rgb(255 130 80 / 0.35), 0 30px 80px -24px rgb(255 91 53 / 0.45);
+  --lift: translateY(-4px);
+  --radius-sm: 12px;
+  --radius: 24px;
+  --radius-lg: 36px;
+  --radius-btn: 14px;
+  --font-display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.025em;
+  --display-leading: 1.02;
+  --game-mix: 18%;
+  /* Mascotte : contour couleur du fond (silhouette), vapeur claire */
+  --m-line: #0e0a09;
+  --m-cup: #ff5b35;
+  --m-rim: #ff8e6e;
+  --m-coffee: #3a2016;
+  --m-eye: #22140e;
+  --m-stache: #fff4e4;
+  --m-steam: #fbefe3;
 }
 
-:root {
-  /* Polices à héberger vous-même (pas de Google Fonts : RGPD). Les piles ont des repli système. */
-  --text-sm: .875rem; --text-base: 1rem; --text-lg: 1.125rem; --text-xl: 1.25rem;
-  --text-2xl: 1.5rem; --text-3xl: 1.875rem; --text-4xl: 2.25rem; --text-5xl: 3rem;
-  --leading-body: 1.5; --leading-heading: 1.2;
-  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
-  --radius-sm: 6px; --radius-lg: 20px; --radius-pill: 999px;
-  --target-min: 48px;       /* cible tactile : 48 dp Android, jamais sous 44 pt iOS */
-  --target-gap: 8px;
-  --shadow-1: 0 1px 2px rgb(46 31 26 / .08), 0 2px 8px rgb(46 31 26 / .06);
-  --shadow-2: 0 12px 32px rgb(46 31 26 / .14);
-  --glow-primary: 0 0 0 1px var(--primary), 0 0 16px color-mix(in srgb, var(--primary) 40%, transparent);
-  --focus-ring: 3px solid var(--focus); --focus-offset: 3px;
-  --dur-fast: 120ms; --dur-base: 200ms; --dur-slow: 320ms;
-  --ease-out: cubic-bezier(.2, .8, .2, 1);
+/* Nuit Torréfiée, clair : fond crème, mêmes dégradés, lueurs en reflets chauds. */
+[data-ds='nuit'][data-theme='light'] {
+  color-scheme: light;
+  --bg: #fbf5ee;
+  --bg-alt: #f4eadf;
+  --surface: #ffffff;
+  --surface-2: #fdf9f4;
+  --ink: #1a1210;
+  --muted: #6a5448;
+  --line: rgb(26 18 16 / 0.08);
+  --border-c: rgb(26 18 16 / 0.1);
+  --primary-text: #c73d17;
+  --link: #b5391a;
+  --focus: #1a1210;
+  --header-bg: rgb(251 245 238 / 0.78);
+  --chip-bg: rgb(255 255 255 / 0.7);
+  --inverse-bg: #f4eadf;
+  --inverse-ink: #1a1210;
+  --store-edge: #111111;
+  --hl-1: #d9600f;
+  --hl-2: #e0381c;
+  --hl-3: #6b4fe0;
+  --glass: rgb(255 255 255 / 0.65);
+  --glass-strong: rgb(255 255 255 / 0.8);
+  --glow-1: rgb(255 110 60 / 0.16);
+  --glow-2: rgb(165 148 255 / 0.18);
+  --grain: 0.18;
+  --shadow-sm: 0 6px 18px rgb(80 40 20 / 0.08);
+  --shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 24px 50px -22px rgb(80 40 20 / 0.28);
+  --shadow-hover: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 0 0 1px rgb(255 106 61 / 0.35), 0 30px 70px -26px rgb(255 91 53 / 0.45);
+  --m-line: #1a1210;
+  --m-steam: #1a1210;
 }
-:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+/* 2. Matin Doux : aéré, pastels, grandes rondeurs, ombres diffuses. Clair par défaut.
+   La page de comparaison (data-ds="compare") prend ces jetons pour son propre habillage. */
+[data-ds='doux'],
+[data-ds='compare'] {
+  color-scheme: light;
+  --bg: #f7f3ee;
+  --bg-alt: #efe8df;
+  --surface: #ffffff;
+  --surface-2: #fbf8f4;
+  --ink: #2a211d;
+  --muted: #6b5d55;
+  --line: rgb(42 33 29 / 0.08);
+  --border-c: rgb(42 33 29 / 0.07);
+  --border-w: 1px;
+  --primary: #2a211d;
+  --primary-ink: #ffffff;
+  --primary-hover: #45372f;
+  --primary-text: #2a211d;
+  --accent: #cf4529;
+  --accent-ink: #ffffff;
+  --link: #b0412a;
+  --focus: #2a211d;
+  --header-bg: rgb(247 243 238 / 0.82);
+  --chip-bg: #ffffff;
+  --inverse-bg: #2a211d;
+  --inverse-ink: #f7f3ee;
+  --store-edge: #111111;
+  --grad-primary: var(--primary);
+  --hl-1: var(--accent);
+  --hl-2: var(--accent);
+  --hl-3: var(--accent);
+  --glass: var(--surface);
+  --glass-strong: var(--surface);
+  --glow-1: transparent;
+  --glow-2: transparent;
+  --grain: 0;
+  /* Un pastel par bloc */
+  --tint-peach: #ffe1d3;
+  --tint-coral: #ffd5c4;
+  --tint-mint: #dff1e7;
+  --tint-butter: #fff1c2;
+  --tint-sky: #e6ecff;
+  --tint-lilac: #f3e9ff;
+  --shadow-sm: 0 1px 2px rgb(42 33 29 / 0.05), 0 6px 16px rgb(42 33 29 / 0.06);
+  --shadow: 0 2px 4px rgb(42 33 29 / 0.04), 0 18px 40px -12px rgb(42 33 29 / 0.16);
+  --shadow-hover: 0 2px 4px rgb(42 33 29 / 0.04), 0 30px 60px -18px rgb(42 33 29 / 0.26);
+  --lift: translateY(-6px);
+  --radius-sm: 16px;
+  --radius: 32px;
+  --radius-lg: 44px;
+  --radius-btn: 999px;
+  --font-display: 'Fredoka', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display-weight: 600;
+  --display-tracking: -0.01em;
+  --display-leading: 1.04;
+  --game-mix: 26%;
+  --m-line: #2a211d;
+  --m-cup: #ff5b35;
+  --m-rim: #ff8e6e;
+  --m-coffee: #3a2016;
+  --m-eye: #2a211d;
+  --m-stache: #fff4e4;
+  --m-steam: #2a211d;
+}
+
+/* Matin Doux, sombre : un salon tamisé, pastels chocolat, cuivre et sauge. */
+[data-ds='doux'][data-theme='dark'],
+[data-ds='compare'][data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1b1714;
+  --bg-alt: #231d19;
+  --surface: #2a231f;
+  --surface-2: #312924;
+  --ink: #f5ede5;
+  --muted: #bfaea2;
+  --line: rgb(245 237 229 / 0.08);
+  --border-c: rgb(245 237 229 / 0.08);
+  --primary: #f5ede5;
+  --primary-ink: #1b1714;
+  --primary-hover: #ffffff;
+  --primary-text: #f5ede5;
+  --accent: #ff8466;
+  --accent-ink: #1b1714;
+  --link: #ffa58c;
+  --focus: #f5ede5;
+  --header-bg: rgb(27 23 20 / 0.82);
+  --chip-bg: #2a231f;
+  --inverse-bg: #110e0c;
+  --inverse-ink: #f5ede5;
+  --store-edge: rgb(255 255 255 / 0.35);
+  --tint-peach: #43302a;
+  --tint-coral: #4d3329;
+  --tint-mint: #22352c;
+  --tint-butter: #3d3524;
+  --tint-sky: #272e44;
+  --tint-lilac: #342b40;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 16px rgb(0 0 0 / 0.25);
+  --shadow: 0 2px 4px rgb(0 0 0 / 0.25), 0 18px 40px -12px rgb(0 0 0 / 0.5);
+  --shadow-hover: 0 2px 4px rgb(0 0 0 / 0.25), 0 30px 60px -18px rgb(0 0 0 / 0.65);
+  --m-line: #1b1714;
+  --m-steam: #f5ede5;
+}
+
+/* Couleurs des jeux : les mêmes partout (texte encre dessus : >= 7:1). */
+.game--takitik { --game: #ffc531; }
+.game--wild-wings { --game: #7acb5a; }
+.game--fish-and-chill { --game: #4cc3dc; }
+
+/* Commun aux deux propositions */
+:root {
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-2xl: clamp(1.6rem, 1.3rem + 1.4vw, 2.25rem);
+  --text-3xl: clamp(2.1rem, 1.5rem + 2.6vw, 3.5rem);
+  --text-hero: clamp(2.9rem, 1.6rem + 6vw, 6.2rem);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --space-9: 112px;
+  --wrap: 1200px;
+  --target-min: 48px;
+  --dur-fast: 140ms;
+  --dur: 240ms;
+  --dur-slow: 480ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-ds] {
+  font-family: var(--font-body);
+  color: var(--ink);
+}

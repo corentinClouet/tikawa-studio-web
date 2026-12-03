@@ -6,23 +6,20 @@ interface Props { game: Game; lang: Lang; headingLevel?: 'h2' | 'h3'; eager?: bo
 const { game: g, lang, headingLevel: H = 'h3', eager = false } = Astro.props;
 const t = ui[lang];
 ---
-<article class="game-card">
+<article class:list={['card', `game--${g.slug}`]}>
   <Picture src={feature(g, lang)} formats={['avif', 'webp']} alt="" widths={[400, 720, 1024]}
-    sizes="(min-width: 1120px) 360px, (min-width: 720px) 50vw, 100vw" class="game-card__banner"
+    sizes="(min-width: 1120px) 380px, (min-width: 720px) 50vw, 100vw" class="card__banner"
     loading={eager ? 'eager' : 'lazy'} />
-  <div class="game-card__body">
-    <div class="game-card__head">
-      <Image src={icon(g)} alt="" width={160} height={160} class="game-card__icon" loading={eager ? 'eager' : 'lazy'} />
-      <H class="game-card__title"><a href={gamePath(lang, g.slug)}>{g.name}</a></H>
+  <div class="card__body">
+    <div class="card__head">
+      <Image src={icon(g)} alt="" width={160} height={160} class="card__icon" loading={eager ? 'eager' : 'lazy'} />
+      <H class="card__title"><a href={gamePath(lang, g.slug)}>{g.name}</a></H>
     </div>
-    <p class="game-card__tagline">{g.tagline[lang]}</p>
-    <p class="game-card__short">{g.short[lang]}</p>
-    <ul class="chips" aria-label={lang === 'fr' ? 'En bref' : 'At a glance'}>
-      {g.highlights[lang].map((h) => <li class="chip">{h}</li>)}
-    </ul>
-    <div class="game-card__foot">
+    <p class="card__tagline">{g.tagline[lang]}</p>
+    <p class="card__short">{g.short[lang]}</p>
+    <div class="card__foot">
       <span class="status">{g.status[lang]}</span>
-      <span class="more" aria-hidden="true">{t.seeGame} →</span>
+      <span class="card__more" aria-hidden="true">{t.seeGame} →</span>
     </div>
   </div>
 </article>

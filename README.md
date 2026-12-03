@@ -10,15 +10,41 @@ npm run dev        # http://localhost:4321
 npm run build      # site dans dist/
 npm run check      # types
 npm run check:release   # refuse la mise en ligne s'il reste « À COMPLÉTER »
+npm run brand      # exporte le logo : favicon, icônes, images de partage, kit réseaux sociaux
+npm run pixel      # redessine la mascotte pixel (Tikawa Games) depuis sa grille
 ```
+
+En local, Astro 7 lance `astro dev` en arrière-plan quand il n'a pas de terminal : `npx astro dev stop` l'arrête.
 
 ## Où sont les choses
 
 - `src/data/games.ts` : les jeux (textes FR/EN, fiche, captures). Pour publier un jeu, remplir `storeUrls` : les boutons « Bientôt » deviennent des liens.
 - `src/data/site.ts` : identité de l'éditeur et e-mail de contact, à compléter avant la mise en ligne.
 - `src/assets/games/<jeu>/` : icône, bannière (`feature.png`) et captures. Astro les convertit en AVIF/WebP.
-- `src/styles/tokens.css` : jetons du design system (Latte par défaut, Espresso en mode sombre).
-- `brand/` : logos, variantes de moustaches et ancienne maquette. Ce dossier n'est pas publié.
+- `src/styles/tokens.css` : jetons des deux propositions de design system, chacune en clair et en sombre ; `src/styles/global.css` : composants, qui n'utilisent que ces jetons.
+- `src/assets/brand/mascot.svg` : la mascotte (tasse à moustache), insérée en ligne pour suivre les couleurs de la proposition (`--m-*`). `mascot-pixel.svg` : la version pixel de Tikawa Games, dessinée par `tools/pixel-mascot.mjs`.
+- `brand/logos/` et `brand/social/` : logos SVG (nom vectorisé) et kit réseaux sociaux (avatars 1080 px, bannières X/Bluesky et LinkedIn), générés par `npm run brand`. `brand/` n'est pas publié.
+- Captures : celles de Takitik sont découpées dans les visuels App Store que le jeu dessine lui-même (`tools/store/screenshots.tscn -- --store=ios` dans le dépôt takitik), celles de Wild Wings dans ses visuels Google Play (cadre blanc retiré).
+
+## Les deux propositions de design system
+
+| | Nuit Torréfiée | Matin Doux |
+|---|---|---|
+| Ambiance | lueurs, verre dépoli, titres larges | aéré, pastels, grandes rondeurs |
+| Mode d'origine | sombre (clair : fond crème, mêmes dégradés) | clair (sombre : pastels chocolat, cuivre, sauge) |
+| Titres / texte | Unbounded / Inter | Fredoka / Figtree |
+
+Chaque proposition existe en clair et en sombre. Le site suit le réglage de l'appareil ; le bouton lune/soleil de l'en-tête change de mode, et ce choix n'est gardé que s'il diffère du réglage de l'appareil (`localStorage`, clé `theme`). Le mode est posé sur `<html>` (`data-theme`) avant l'affichage, par `themeBoot` dans `src/scripts/inline.ts`.
+
+Pour comparer : la page `/design-system/` (non indexée) montre le logo et les quatre rendus côte à côte, et le sélecteur en bas de chaque page applique une proposition à tout le site. Un lien avec `?ds=nuit` ou `?ds=doux`, et `&theme=light` ou `&theme=dark`, ouvre le site dans ce rendu (pratique pour faire voter).
+
+### Choisir la proposition
+
+1. Dans `src/styles/tokens.css`, garder les deux blocs (clair et sombre) de la proposition retenue, sous `:root` et `:root[data-theme='…']`, et supprimer ceux de l'autre ; dans `src/styles/global.css`, retirer les règles `[data-ds='…']` de l'autre et le préfixe de celle gardée.
+2. Supprimer `src/components/DsSwitcher.astro`, `src/data/proposals.ts`, `src/pages/design-system/`, les scripts `dsSwitch`/`dsBoot` de `src/scripts/inline.ts` et leurs appels dans `src/layouts/Base.astro`, et `showProposals` dans `src/data/site.ts`. Garder `themeBoot`, `themeSwitch` et `ThemeToggle.astro` : le mode clair/sombre reste.
+3. Dans `Base.astro`, ne garder que les polices de la proposition ; désinstaller les autres paquets `@fontsource`.
+4. `npm run brand -- <proposition>` pour exporter les logos, l'image de partage et les bannières avec la bonne police et les bonnes couleurs.
+5. Dans la page Confidentialité, retirer la phrase sur la proposition de design (seul le mode clair/sombre est encore gardé dans le navigateur).
 
 ## Mise en ligne
 

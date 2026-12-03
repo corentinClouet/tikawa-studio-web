@@ -1,10 +1,11 @@
 ---
-import { Image, Picture, getImage } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
+import Device from '../components/Device.astro';
 import Base from '../layouts/Base.astro';
 import GameCard from '../components/GameCard.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import Gallery from '../components/Gallery.astro';
-import { games, icon, feature, type Game } from '../data/games';
+import { games, icon, feature, shot, type Game } from '../data/games';
 import { paths, gamePath, ui, type Lang } from '../i18n/ui';
 import { site } from '../data/site';
 
@@ -48,6 +49,8 @@ const quick: [string, string][] = [
   [L.quick.players, f.players[lang].split(' (')[0]], [L.quick.languages, String(langCount)],
 ];
 const others = games.filter((o) => o.slug !== g.slug);
+const kind = g.orientation === 'landscape' ? 'tablet' : 'phone';
+const heroShots = (kind === 'phone' ? [g.shots[0], g.shots[1]] : [g.shots[0]]).map((s) => ({ src: shot(g, s, lang), alt: s.alt[lang] }));
 const og = await getImage({ src: feature(g, lang), format: 'png', width: 1024 });
 const iconPng = await getImage({ src: icon(g), format: 'png', width: 512 });
 const ld = [
@@ -71,52 +74,57 @@ const ld = [
 ---
 <Base lang={lang} title={g.storeTitle[lang]} description={g.short[lang]} altHref={gamePath(other, g.slug)}
   current="games" image={og.src} jsonLd={ld}>
-  <div class="wrap">
-    <nav class="crumbs" aria-label={t.breadcrumb}>
-      <ol>
-        <li><a href={paths.home[lang]}>{L.home}</a></li>
-        <li><a href={paths.games[lang]}>{t.nav.games}</a></li>
-        <li><span aria-current="page">{g.name}</span></li>
-      </ol>
-    </nav>
-
-    <div class="app-banner">
-      <Picture src={feature(g, lang)} formats={['avif', 'webp']} alt="" widths={[640, 1024]} sizes="(min-width: 1120px) 1120px, 100vw" loading="eager" fetchpriority="high" />
-    </div>
-    <div class="app-head">
-      <Image src={icon(g)} alt={lang === 'fr' ? `Icône de ${g.name}` : `${g.name} icon`} width={256} height={256} class="app-head__icon" loading="eager" />
-      <div class="app-head__info">
-        <h1>{g.name}</h1>
-        <p class="app-head__store-title">{g.storeTitle[lang]}</p>
-        <p class="app-head__dev">{L.dev}</p>
-        <ul class="chips" aria-label={lang === 'fr' ? 'En bref' : 'At a glance'}>
-          <li class="chip">{f.genre[lang]}</li>
-          <li class="chip">{f.rating[lang]}</li>
-          <li class="chip">{L.free}</li>
-        </ul>
+  <section class:list={['game-hero', `game--${g.slug}`]} aria-labelledby="game-title">
+    <div class="wrap">
+      <div>
+        <nav class="crumbs" aria-label={t.breadcrumb}>
+          <ol>
+            <li><a href={paths.home[lang]}>{L.home}</a></li>
+            <li><a href={paths.games[lang]}>{t.nav.games}</a></li>
+            <li><span aria-current="page">{g.name}</span></li>
+          </ol>
+        </nav>
+        <div class="game-hero__id">
+          <Image src={icon(g)} alt={lang === 'fr' ? `Icône de ${g.name}` : `${g.name} icon`} width={256} height={256} class="game-hero__icon" loading="eager" />
+          <div>
+            <h1 id="game-title">{g.name}</h1>
+            <p class="game-hero__store">{g.kicker[lang]} · {L.dev}</p>
+          </div>
+        </div>
+        <p class="game-hero__tagline">{g.tagline[lang]}.</p>
+        <StoreButtons game={g} lang={lang} />
+        <p class="status-note"><span class="status">{g.status[lang]}</span> {L.statusNote}</p>
+      </div>
+      <div class="game-hero__media">
+        {heroShots.map((h) => <Device src={h.src} alt={h.alt} kind={kind} eager sizes={kind === 'phone' ? '(min-width: 900px) 240px, 40vw' : '(min-width: 900px) 520px, 90vw'} />)}
       </div>
     </div>
-    <StoreButtons game={g} lang={lang} />
-    <p class="status-note"><strong>{g.status[lang]}.</strong> {L.statusNote}</p>
+  </section>
 
-    <dl class="quick-facts">
+  <div class="wrap">
+    <dl class="facts-bar">
       {quick.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
     </dl>
+  </div>
 
+  <div class="section">
     <Gallery game={g} lang={lang} />
+  </div>
 
-    <div class="app-body">
+  <div class="wrap">
+    <div class="about">
       <div>
-        <section class="prose" aria-labelledby="about">
-          <h2 id="about">{L.about}</h2>
-          <p class="lead">{g.tagline[lang]}.</p>
-          {g.intro[lang].map((p) => <p>{p}</p>)}
-          {g.sections.map((s) => (
-            <>
-              <h3>{s.title[lang]}</h3>
-              <ul>{s.items[lang].map((it) => <li>{it}</li>)}</ul>
-            </>
-          ))}
+        <section aria-labelledby="about">
+          <h2 id="about" class="sr-only">{L.about}</h2>
+          <div class="about__intro">{g.intro[lang].map((p) => <p>{p}</p>)}</div>
+          <ul class="pillars" role="list">
+            {g.sections.map((s) => (
+              <li class="pillar reveal">
+                <h3>{s.title[lang]}</h3>
+                <ul>{s.items[lang].map((it) => <li>{it}</li>)}</ul>
+              </li>
+            ))}
+          </ul>
           <p>{g.closing[lang]}</p>
         </section>
         <section class="news" aria-labelledby="news">
@@ -142,13 +150,13 @@ const ld = [
         <section class="panel" aria-labelledby="support">
           <h2 id="support">{L.support}</h2>
           <p>{L.supportText}</p>
-          <p><a class="btn btn-ghost" href={paths.contact[lang]}>{L.write}</a></p>
+          <p><a class="btn" href={paths.contact[lang]}>{L.write}</a></p>
         </section>
       </aside>
     </div>
 
-    <section class="other-games section" aria-labelledby="others">
-      <h2 id="others">{L.others}</h2>
+    <section class="section" aria-labelledby="others">
+      <div class="section-head"><h2 id="others">{L.others}</h2></div>
       <ul class="game-grid" role="list">
         {others.map((o) => <li><GameCard game={o} lang={lang} /></li>)}
       </ul>

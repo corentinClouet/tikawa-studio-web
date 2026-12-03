@@ -1,0 +1,243 @@
+---
+// Internal page to compare the two proposals, each in light and dark, and present the logo.
+// Not indexed, French only.
+// Delete it with src/data/proposals.ts once a proposal is chosen (README, « Choisir la proposition »).
+import Base from '../../layouts/Base.astro';
+import Mascot from '../../components/Mascot.astro';
+import PixelMascot from '../../components/PixelMascot.astro';
+import Brand from '../../components/Brand.astro';
+import { proposalInfo, themeNames } from '../../data/proposals';
+import type { Theme } from '../../scripts/inline';
+const modes: Theme[] = ['light', 'dark'];
+const sizes = [16, 24, 32, 48, 64, 96, 160];
+---
+<Base lang="fr" title="Design system : deux propositions" description="Deux propositions de design system, en clair et en sombre, et le logo de Tikawa Studio." altHref="/en/" noindex lockDs="compare">
+  <header class="page-head">
+    <div class="decor" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow">Design system · à choisir</p>
+      <h1>Une mascotte, deux façons de la mettre en scène.</h1>
+      <p class="lead">Le logo est le même partout. Ce qui change d’une proposition à l’autre : couleurs, typographies, formes et ambiance, et chacune existe en clair et en sombre. Comparez-les ici, puis parcourez tout le site : le sélecteur en bas de page change de proposition, la lune ou le soleil en haut change de mode.</p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="logo-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Le logo</p>
+        <h2 id="logo-title">La tasse à moustache.</h2>
+        <p class="lead">Une tasse fumante, deux yeux et une moustache en guidon : trois formes qu’on reconnaît en 16 pixels comme sur une affiche. Sur le site, la mascotte cligne des yeux et sa vapeur ondule.</p>
+      </div>
+      <div class="ds-logo">
+        <div class="ds-logo__hero"><Mascot animated label="La mascotte Tikawa" /></div>
+        <div class="ds-logo__notes">
+          <h3>Ce qui la rend reconnaissable</h3>
+          <ul>
+            <li>La moustache, crème sur tomate, reste lisible même minuscule.</li>
+            <li>Le contour encre (4 % de la largeur) détache la tasse de n’importe quel fond, photo comprise.</li>
+            <li>La vapeur lui fait une mèche ; elle disparaît sous 32 px.</li>
+            <li>En mode sombre, le contour prend la couleur du fond et la vapeur passe en clair, si bien que la tasse se découpe comme une enseigne.</li>
+            <li>La couleur dominante, le tomate, est la même dans les deux propositions et les deux modes.</li>
+          </ul>
+          <h3>Nom de la mascotte</h3>
+          <p>À vous de choisir. Quelques idées : <em>Kawa</em>, <em>Moustache</em>, <em>Monsieur Tik</em>.</p>
+        </div>
+      </div>
+
+      <h3 class="ds-sub">Toutes les tailles</h3>
+      <div class="ds-sizes">
+        {sizes.map((s) => (
+          <figure>
+            <div class:list={['ds-size', `ds-size--${s}`]}>{s < 32 ? <Mascot variant="cup" /> : <Mascot />}</div>
+            <figcaption>{s} px</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="muted">Sous 32 px, la vapeur et les reflets disparaissent (variante « tasse ») : c’est celle du favicon.</p>
+
+      <h3 class="ds-sub">Sur les réseaux sociaux</h3>
+      <div class="ds-avatars">
+        <figure><div class="ds-avatar ds-avatar--soleil"><Mascot /></div><figcaption>Fond soleil</figcaption></figure>
+        <figure><div class="ds-avatar ds-avatar--creme"><Mascot /></div><figcaption>Fond crème</figcaption></figure>
+        <figure><div class="ds-avatar ds-avatar--tomate"><Mascot /></div><figcaption>Fond tomate</figcaption></figure>
+        <figure><div class="ds-avatar ds-avatar--nuit"><Mascot /></div><figcaption>Fond nuit</figcaption></figure>
+        <figure class="ds-post">
+          <div class="ds-post__card">
+            <div class="ds-post__head"><div class="ds-avatar ds-avatar--soleil ds-avatar--xs"><Mascot variant="cup" /></div><strong>tikawa.studio</strong></div>
+            <div class="ds-post__img"><Mascot animated /></div>
+          </div>
+          <figcaption>Dans un fil d’actualité</figcaption>
+        </figure>
+      </div>
+      <p class="muted">Les avatars et bannières en PNG sont générés par <code>npm run brand</code> dans <code>brand/social/</code>.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="games-label">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Le dérivé</p>
+        <h2 id="games-label">Tikawa Games, en pixel art.</h2>
+        <p class="lead">La même tasse, redessinée pixel par pixel sur une grille de 32 × 32, comme les mondes de Wild Wings et de Fish & Chill. Le pixel art rappelle le jeu vidéo et la tasse reste celle du studio. Elle peut signer l’écran de démarrage des jeux et leurs fiches sur les stores.</p>
+      </div>
+      <div class="ds-games">
+        <div class="ds-games__mark"><PixelMascot label="La mascotte Tikawa Games" /></div>
+        <div class="ds-games__lockups">
+          <Brand kind="games" size="lg" />
+          <Brand kind="studio" size="lg" />
+          <div class="ds-sizes ds-sizes--pixel">
+            {[32, 64, 96].map((s) => <figure><div class:list={['ds-size', `ds-size--${s}`]}><PixelMascot /></div><figcaption>{s} px</figcaption></figure>)}
+          </div>
+          <p class="muted">Pour rester nette, la version pixel s’affiche à un multiple de 32 px, sans lissage (dans Godot : filtre « Nearest »).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="props-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Les propositions</p>
+        <h2 id="props-title">Deux ambiances, chacune en clair et en sombre.</h2>
+        <p class="lead">Chaque aperçu est dessiné avec les jetons de sa proposition et de son mode. Le site suit le réglage clair ou sombre de l’appareil ; les liens ouvrent tout le site dans le rendu choisi (pratique pour le faire essayer).</p>
+      </div>
+      <div class="ds-props">
+        {proposalInfo.map((p, i) => (
+          <article class="ds-prop" aria-labelledby={`p-${p.id}`}>
+            <div class="ds-prop__intro">
+              <p class="ds-prop__num">Proposition {i + 1}</p>
+              <h3 id={`p-${p.id}`} class="ds-prop__name">{p.name}</h3>
+              <p class="ds-prop__mood">{p.mood}</p>
+              <p>{p.pitch}</p>
+              <p class="ds-prop__fonts"><strong>Titres</strong> {p.display} · <strong>Texte</strong> {p.body}</p>
+              <ul class="ds-traits">{p.traits.map((t) => <li>{t}</li>)}</ul>
+              <p class="ds-prop__for"><strong>Pour qui ?</strong> {p.forWhom}</p>
+              <p class="muted ds-prop__refs">Inspirations : {p.references}</p>
+            </div>
+            <div class="ds-modes">
+              {modes.map((m) => (
+                <section class="ds-mode" data-ds={p.id} data-theme={m} aria-label={`${p.name}, ${themeNames[m].toLowerCase()}`}>
+                  <p class="ds-mode__label">{themeNames[m]}{m === p.native && <span> · d’origine</span>}</p>
+                  <p class="ds-mode__mood">{p.modes[m].mood}</p>
+                  <div class="ds-mode__brand"><Brand /></div>
+                  <p class="ds-mode__display">Petits jeux, <span class="hl">grands moments.</span></p>
+                  <p class="ds-mode__body">Des jeux mobiles qui démarrent en une seconde et se lisent sans chercher ses lunettes.</p>
+                  <div class="btn-row">
+                    <span class="btn btn-primary">Découvrir</span>
+                    <span class="btn">Notre histoire</span>
+                  </div>
+                  <ul class="stats game--wild-wings" role="list">
+                    <li><strong>14</strong><span>mondes</span></li>
+                    <li><strong>200+</strong><span>compagnons</span></li>
+                    <li><strong>1</strong><span>doigt</span></li>
+                  </ul>
+                  <ul class="ds-swatches" role="list">
+                    {p.modes[m].palette.map((c) => (
+                      <li><span class="ds-swatch" data-token={c.token}></span><strong>{c.name}</strong><code>{c.hex}</code><span>{c.role}</span></li>
+                    ))}
+                  </ul>
+                  <a class="btn btn-primary ds-mode__go" href={`/?ds=${p.id}&theme=${m}`}>Voir le site en {themeNames[m].toLowerCase()} <span aria-hidden="true">→</span></a>
+                </section>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="common-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Commun aux deux</p>
+        <h2 id="common-title">Les règles qui ne changent pas.</h2>
+      </div>
+      <ul class="bento" role="list">
+        <li><h3>Accessibilité AA</h3><p>Texte à 4,5:1 au moins dans les quatre rendus, cibles tactiles de 48 px, focus toujours visible, animations coupées si le système le demande.</p></li>
+        <li><h3>Jetons, jamais de couleur en dur</h3><p>Chaque proposition est un jeu de jetons, et son autre mode un second jeu qui ne change que les couleurs (<code>src/styles/tokens.css</code>). Changer de proposition ou de mode ne touche pas au code des pages.</p></li>
+        <li><h3>Polices auto-hébergées</h3><p>Aucune requête vers un autre site : pas de Google Fonts, pas de traceur.</p></li>
+        <li><h3>Une couleur par jeu</h3><p>Soleil pour Takitik, vert pour Wild Wings, lagon pour Fish & Chill.</p></li>
+        <li><h3>Mouvement avec retenue</h3><p>Apparitions au défilement, mascotte qui cligne des yeux, bandeau qui défile : tout s’arrête avec « réduire les animations ».</p></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ds-logo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); align-items: center; }
+  .ds-logo__hero { aspect-ratio: 1; display: grid; place-items: center; border-radius: var(--radius-lg); background: var(--surface); border: var(--border-w) solid var(--border-c); box-shadow: var(--shadow); }
+  .ds-logo__hero :global(.mascot) { width: 74%; }
+  .ds-logo__notes h3 { margin: 0 0 var(--space-3); }
+  .ds-logo__notes ul { padding-left: 1.1em; margin: 0 0 var(--space-6); }
+  .ds-logo__notes li + li { margin-top: var(--space-2); }
+  @media (max-width: 860px) { .ds-logo { grid-template-columns: 1fr; } }
+  .ds-sub { margin: var(--space-8) 0 var(--space-5); }
+  .ds-sizes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-6); padding: var(--space-6); border-radius: var(--radius); background: var(--surface); border: var(--border-w) solid var(--border-c); margin-bottom: var(--space-3); }
+  .ds-sizes figure { margin: 0; text-align: center; font-size: var(--text-sm); color: var(--muted); }
+  .ds-sizes figcaption { margin-top: var(--space-2); }
+  .ds-size { display: grid; place-items: end center; }
+  .ds-size--16 { width: 16px; } .ds-size--24 { width: 24px; } .ds-size--32 { width: 32px; } .ds-size--48 { width: 48px; }
+  .ds-size--64 { width: 64px; } .ds-size--96 { width: 96px; } .ds-size--160 { width: 160px; }
+  .ds-sizes--pixel { background: transparent; border: 0; padding: 0; }
+  .ds-sizes--pixel :global(svg) { image-rendering: pixelated; width: 100%; }
+  .ds-avatars { display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: flex-end; margin-bottom: var(--space-3); }
+  .ds-avatars figure { margin: 0; text-align: center; font-size: var(--text-sm); color: var(--muted); }
+  .ds-avatars figcaption { margin-top: var(--space-2); }
+  .ds-avatar { width: 132px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; overflow: hidden; box-shadow: var(--shadow-sm); }
+  .ds-avatar :global(.mascot) { width: 78%; margin-top: -4%; }
+  .ds-avatar--soleil { background: #ffc531; } .ds-avatar--creme { background: #fff4e4; } .ds-avatar--tomate { background: #ff5b35; } .ds-avatar--nuit { background: #0e0a09; }
+  .ds-avatar--tomate :global(.m-cup), .ds-avatar--tomate :global(.m-cup-s) { fill: #fff4e4; stroke: #fff4e4; }
+  .ds-avatar--tomate :global(.m-cup.m-line) { stroke: #22140e; }
+  .ds-avatar--tomate :global(.m-rim) { fill: #ffd6c8; }
+  .ds-avatar--tomate :global(.m-stache) { fill: #ff5b35; }
+  .ds-avatar--nuit :global(.m-line), .ds-avatar--nuit :global(.m-line-s) { stroke: #fff4e4; }
+  .ds-avatar--nuit :global(.m-steam) { stroke: #fff4e4; }
+  .ds-avatar--nuit :global(.m-stache) { stroke: #22140e; }
+  .ds-avatar--xs { width: 36px; box-shadow: none; }
+  .ds-avatar--xs :global(.mascot) { width: 80%; margin: 0; }
+  .ds-post__card { width: 240px; border-radius: 16px; background: #fff; color: #111; box-shadow: var(--shadow-sm); overflow: hidden; text-align: left; border: 1px solid rgb(0 0 0 / 0.08); }
+  .ds-post__head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; font: 600 0.8rem/1 system-ui, sans-serif; }
+  .ds-post__img { aspect-ratio: 1; background: #ffc531; display: grid; place-items: center; }
+  .ds-post__img :global(.mascot) { width: 70%; }
+  .ds-games { display: grid; grid-template-columns: auto 1fr; gap: var(--space-7); align-items: center; }
+  .ds-games__mark { width: clamp(160px, 24vw, 288px); aspect-ratio: 28 / 30; padding: var(--space-5); border-radius: var(--radius-lg); background: var(--surface); border: var(--border-w) solid var(--border-c); box-shadow: var(--shadow); }
+  .ds-games__mark :global(svg) { width: 100%; image-rendering: pixelated; }
+  .ds-games__lockups { display: grid; gap: var(--space-5); justify-items: start; }
+  @media (max-width: 760px) { .ds-games { grid-template-columns: 1fr; } }
+  .ds-props { display: grid; gap: var(--space-7); }
+  .ds-prop { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); gap: var(--space-6); align-items: start; }
+  @media (max-width: 1100px) { .ds-prop { grid-template-columns: 1fr; } }
+  .ds-prop__intro > p { margin: 0 0 var(--space-3); }
+  .ds-prop__num { font-size: var(--text-sm); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .ds-prop__name { font-size: var(--text-3xl); margin-bottom: var(--space-2); }
+  .ds-prop__mood { font-weight: 700; color: var(--link); }
+  .ds-prop__fonts, .ds-prop__for, .ds-prop__refs { font-size: var(--text-sm); }
+  .ds-traits { margin: 0 0 var(--space-3); padding-left: 1.1em; font-size: var(--text-sm); }
+  .ds-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+  @media (max-width: 700px) { .ds-modes { grid-template-columns: 1fr; } }
+  .ds-mode {
+    display: grid; gap: var(--space-4); align-content: start; padding: var(--space-5);
+    background: var(--bg); color: var(--ink); border: var(--border-w) solid var(--border-c); border-radius: var(--radius-lg); box-shadow: var(--shadow);
+  }
+  .ds-mode[data-ds='nuit'] { background: radial-gradient(70% 40% at 100% 0%, var(--glow-1), transparent 70%), radial-gradient(60% 30% at 0% 100%, var(--glow-2), transparent 70%), var(--bg); }
+  .ds-mode[data-ds='doux'] { border: 0; background: radial-gradient(70% 35% at 100% 0%, var(--tint-peach), transparent 70%), radial-gradient(60% 30% at 0% 100%, var(--tint-mint), transparent 70%), var(--bg); }
+  .ds-mode > p { margin: 0; }
+  .ds-mode__label { font-size: var(--text-sm); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  .ds-mode__label span { color: var(--muted); }
+  .ds-mode__mood { color: var(--muted); margin-top: calc(-1 * var(--space-3)) !important; }
+  .ds-mode__brand { padding: var(--space-4); border-radius: var(--radius); background: var(--surface); border: var(--border-w) solid var(--border-c); }
+  .ds-mode__display { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); line-height: var(--display-leading); font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem); }
+  .ds-mode__body { color: var(--muted); }
+  .ds-mode .stats { margin: 0; }
+  .ds-mode .stats strong { font-size: var(--text-xl); }
+  .ds-mode__go { justify-self: start; }
+  .ds-swatches { display: grid; gap: var(--space-2); }
+  .ds-swatches li { display: grid; grid-template-columns: 36px auto 1fr; grid-template-rows: auto auto; column-gap: var(--space-3); align-items: center; font-size: var(--text-sm); }
+  .ds-swatches code { font-size: 0.8rem; color: var(--muted); }
+  .ds-swatches li > span:last-child { grid-column: 2 / -1; color: var(--muted); font-size: 0.8rem; }
+  .ds-swatch { grid-row: span 2; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); }
+  .ds-swatch[data-token='bg'] { background: var(--bg); } .ds-swatch[data-token='ink'] { background: var(--ink); }
+  .ds-swatch[data-token='primary'] { background: var(--primary); } .ds-swatch[data-token='accent'] { background: var(--accent); }
+  .ds-swatch[data-token='hl-1'] { background: var(--hl-1); }
+  .ds-swatch[data-token='tint-peach'] { background: var(--tint-peach); } .ds-swatch[data-token='tint-mint'] { background: var(--tint-mint); }
+</style>

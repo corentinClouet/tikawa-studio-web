@@ -11,7 +11,11 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   integrations: [
-    sitemap({ i18n: { defaultLocale: 'fr', locales: { fr: 'fr-FR', en: 'en-US' } } }),
+    sitemap({
+      i18n: { defaultLocale: 'fr', locales: { fr: 'fr-FR', en: 'en-US' } },
+      // The proposal comparison page is internal.
+      filter: (page) => !page.includes('/design-system/'),
+    }),
   ],
   build: { inlineStylesheets: 'never' },
   // Keep every font and image as a file: the CSP allows no data: fonts.
