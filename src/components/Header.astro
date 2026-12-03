@@ -1,6 +1,6 @@
 ---
-import Logo from './Logo.astro';
-import ThemeSwitch from './ThemeSwitch.astro';
+import Brand from './Brand.astro';
+import ThemeToggle from './ThemeToggle.astro';
 import { ui, paths, type Lang, type PageKey } from '../i18n/ui';
 interface Props { lang: Lang; current?: PageKey; altHref: string; }
 const { lang, current, altHref } = Astro.props;
@@ -14,17 +14,15 @@ const links: { key: PageKey; label: string }[] = [
 ---
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href={paths.home[lang]} aria-label={t.homeLink}>
-      <Logo /> <span>Tikawa Studio</span>
-    </a>
+    <a class="brand" href={paths.home[lang]} aria-label={t.homeLink}><Brand /></a>
     <nav class="site-nav" aria-label={t.navLabel}>
       <ul>
         {links.map((l) => (
           <li><a class="nav-link" href={paths[l.key][lang]} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a></li>
         ))}
       </ul>
-      <a class="tool-btn" href={altHref} hreflang={other} lang={other} title={t.langSwitchLabel}>{t.langSwitch}</a>
-      <ThemeSwitch lang={lang} />
+      <a class="lang-link" href={altHref} hreflang={other} lang={other} title={t.langSwitchLabel} aria-label={t.langSwitchLabel}>{other}</a>
+      <ThemeToggle lang={lang} />
     </nav>
   </div>
 </header>

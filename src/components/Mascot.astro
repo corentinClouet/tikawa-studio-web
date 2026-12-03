@@ -1,0 +1,22 @@
+---
+// The Tikawa mascot, drawn inline so it follows the proposal's colours (--m-* tokens).
+// full: with steam and shine; cup: the cup alone, cropped tight (header, small sizes).
+import raw from '../assets/brand/mascot.svg?raw';
+
+interface Props {
+  variant?: 'full' | 'cup';
+  class?: string;
+  /** Text alternative; leave empty when the mascot is decoration next to the name. */
+  label?: string;
+  animated?: boolean;
+}
+const { variant = 'full', class: cls = '', label = '', animated = false } = Astro.props;
+const classes = ['mascot', `mascot--${variant}`, animated && 'is-animated', cls].filter(Boolean).join(' ');
+const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"';
+let svg = raw
+  .replace(/<title>.*?<\/title>\s*/s, '')
+  .replace(/\s(role|aria-label)="[^"]*"/g, '')
+  .replace('<svg ', `<svg class="${classes}" ${a11y} `);
+if (variant === 'cup') svg = svg.replace('viewBox="0 0 256 256"', 'viewBox="30 64 222 178"');
+---
+<Fragment set:html={svg} />

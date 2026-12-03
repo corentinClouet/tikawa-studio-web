@@ -13,7 +13,13 @@ export interface Game {
   slug: string;
   name: string;
   storeTitle: T;
+  /** Genre line above the name on the home page. */
+  kicker: T;
   tagline: T;
+  /** Two-sentence pitch for the home page. */
+  pitch: T;
+  /** Three key figures. */
+  stats: { value: string; label: T }[];
   short: T;
   intro: Record<Lang, string[]>;
   sections: { title: T; items: TList }[];
@@ -56,8 +62,9 @@ export function picture(path: string): ImageMetadata {
 }
 
 export const icon = (g: Game) => picture(`${g.slug}/icon.png`);
+/** The store banner: the one of the language when there is one, else the shared one. */
 export const feature = (g: Game, lang: Lang) =>
-  picture(g.shotsByLang ? `${g.slug}/${lang}/feature.png` : `${g.slug}/feature.png`);
+  pictures[`../assets/games/${g.slug}/${lang}/feature.png`]?.default ?? picture(`${g.slug}/feature.png`);
 export const shot = (g: Game, s: Shot, lang: Lang) =>
   picture(g.shotsByLang ? `${g.slug}/${lang}/${s.file}` : `${g.slug}/${s.file}`);
 
@@ -66,7 +73,17 @@ export const games: Game[] = [
     slug: 'takitik',
     name: 'Takitik',
     storeTitle: { fr: 'Takitik : pions et cartes', en: 'Takitik: Pawns & Cards' },
+    kicker: { fr: 'Jeu de société en équipe', en: 'Team board game' },
     tagline: { fr: 'Pions et cartes en équipe', en: 'Pawns and cards in teams' },
+    pitch: {
+      fr: 'Le jeu de pions et de cartes des soirées en famille, en gros caractères sur un téléphone. On joue contre l’ordinateur, à plusieurs sur le même écran, ou chacun sur son téléphone par le Wi-Fi de la maison.',
+      en: 'The pawns-and-cards game of family evenings, in large print on a phone. Play against the computer, with several players on one screen, or each on their own phone over the home Wi-Fi.',
+    },
+    stats: [
+      { value: '6', label: { fr: 'joueurs au plus', en: 'players at most' } },
+      { value: '4', label: { fr: 'variantes de règles', en: 'rule variants' } },
+      { value: '5', label: { fr: 'langues', en: 'languages' } },
+    ],
     short: {
       fr: 'Le jeu de pions en équipe, en gros caractères, à jouer en famille.',
       en: 'The team game of pawns and cards, in large print, to play with family.',
@@ -167,26 +184,39 @@ export const games: Game[] = [
     },
     status: { fr: 'En préparation pour Google Play', en: 'Getting ready for Google Play' },
     storeUrls: { play: null, appStore: null },
-    // Not online yet (legal-sync publishes it at the next merge): set to https://corentinclouet.github.io/legal/takitik/ once live.
+    // Not online yet (legal-sync publishes it at the next merge): set to https://tikawa-studio.github.io/legal/takitik/ once live.
     privacyUrl: null,
     dataSafety: {
       fr: "Le studio ne collecte aucune donnée : pas de compte, tout reste sur votre téléphone. Les publicités (Google AdMob) peuvent utiliser l'adresse IP et des informations sur l'appareil, et l'identifiant publicitaire seulement avec votre accord, à partir de 16 ans. En partie sur le Wi-Fi, votre prénom et votre avatar sont visibles des autres téléphones.",
       en: 'The studio collects no data: no account, everything stays on your phone. Ads (Google AdMob) may use the IP address and device information, and the advertising ID only with your consent, from age 16. In a Wi-Fi game, your first name and avatar are visible to the other phones.',
     },
-    orientation: 'landscape',
-    // shortcut: cartes des trois variantes en attendant les captures du jeu (tools/store/screenshots.tscn), à remplacer dès qu'elles existent.
-    shotsByLang: false,
+    orientation: 'portrait',
+    // Screens cut out of the App Store pictures that the game draws itself (takitik: tools/store/screenshots.tscn, --store=ios).
+    shotsByLang: true,
     shots: [
-      { file: 'cartes_toc.png', alt: { fr: 'Les cartes de la variante française : sortir, avancer, reculer de 4, permuter, partager le 7 et le joker', en: 'The French variant cards: leave home, move forward, move back 4, swap, split the 7 and the joker' } },
-      { file: 'cartes_suisses.png', alt: { fr: 'Les cartes de la variante suisse', en: 'The Swiss variant cards' } },
-      { file: 'cartes_allemandes.png', alt: { fr: 'Les cartes de la variante allemande', en: 'The German variant cards' } },
+      { file: '1_board.png', alt: { fr: 'Le plateau en bois avec les pions des quatre joueurs et les cartes en main, en gros caractères', en: 'The wooden board with the four players’ pawns and the cards in hand, in large print' } },
+      { file: '6_home.png', alt: { fr: 'L’accueil du jeu : nouvelle partie, missions du jour, boutique, succès et règles', en: 'The game’s home screen: new game, daily missions, shop, achievements and rules' } },
+      { file: '3_rules.png', alt: { fr: 'Nouvelle partie : règles françaises, suisses ou allemandes, contre l’ordinateur, à plusieurs ou en réseau local', en: 'New game: French, Swiss or German rules, against the computer, several players or on the local network' } },
+      { file: '2_lobby.png', alt: { fr: 'Partie en réseau local : deux équipes de deux sur le Wi-Fi de la maison', en: 'Local network game: two teams of two over the home Wi-Fi' } },
+      { file: '4_tour.png', alt: { fr: 'Le guide de la première partie explique le plateau pas à pas', en: 'The first-game guide explains the board step by step' } },
+      { file: '5_won.png', alt: { fr: 'Victoire de l’équipe et succès débloqué, sous les confettis', en: 'The team wins and unlocks an achievement, under the confetti' } },
     ],
   },
   {
     slug: 'wild-wings',
     name: 'Wild Wings',
     storeTitle: { fr: 'Wild Wings : Sky Animals', en: 'Wild Wings: Sky Animals' },
+    kicker: { fr: 'Arcade à un doigt', en: 'One-finger arcade' },
     tagline: { fr: 'Déployez vos ailes, sauvez vos compagnons', en: 'Spread your wings, rescue your friends' },
+    pitch: {
+      fr: 'Vos amis les animaux sont en cage. Battez des ailes, faufilez-vous entre les obstacles et foncez dans les cages pour les libérer, de la ferme jusqu’à l’espace.',
+      en: 'Your animal friends are caged. Flap your wings, weave between the obstacles and crash into the cages to set them free, from the farm all the way to space.',
+    },
+    stats: [
+      { value: '14', label: { fr: 'mondes', en: 'worlds' } },
+      { value: '200+', label: { fr: 'compagnons', en: 'companions' } },
+      { value: '1', label: { fr: 'doigt suffit', en: 'finger is enough' } },
+    ],
     short: {
       fr: 'Vos compagnons sont en cage : sauvez-les à travers 14 mondes, jusqu’à l’espace.',
       en: 'Your friends are caged: rescue them across 14 worlds, all the way to space.',
@@ -194,11 +224,11 @@ export const games: Game[] = [
     intro: {
       fr: [
         'Vos amis de la ferme et des quatre coins du monde ont été capturés et enfermés dans des cages. Vous seul pouvez les libérer : déployez vos ailes et volez à leur secours, de la ferme jusqu’à l’espace.',
-        'Touchez l’écran pour battre des ailes, passez entre les obstacles et foncez dans les cages pour libérer vos compagnons. Facile à comprendre, difficile à lâcher.',
+        'Touchez l’écran pour battre des ailes, passez entre les obstacles et foncez dans les cages pour libérer vos compagnons. Les parties sont courtes et se jouent d’un doigt.',
       ],
       en: [
         'Your friends from the farm and from all over the world have been caught and locked in cages. Only you can set them free: spread your wings and fly to the rescue, from the farm all the way to space.',
-        'Tap to flap your wings, squeeze between the obstacles and fly into the cages to free your friends. Easy to learn, hard to put down.',
+        'Tap to flap your wings, squeeze between the obstacles and fly into the cages to free your friends. Runs are short and need only one finger.',
       ],
     },
     sections: [
@@ -290,7 +320,7 @@ export const games: Game[] = [
     },
     status: { fr: 'En test sur Google Play', en: 'In testing on Google Play' },
     storeUrls: { play: null, appStore: null },
-    privacyUrl: 'https://corentinclouet.github.io/legal/wild-wings/',
+    privacyUrl: 'https://tikawa-studio.github.io/legal/wild-wings/',
     dataSafety: {
       fr: 'Le studio ne collecte aucune donnée et le jeu n’a pas de compte. Les publicités (Google AdMob) s’adaptent à la tranche d’âge indiquée au premier lancement. Les rappels facultatifs sont gérés par le téléphone.',
       en: 'The studio collects no data and the game has no account. Ads (Google AdMob) adapt to the age range given at first launch. Optional reminders are handled by the phone.',
@@ -310,7 +340,17 @@ export const games: Game[] = [
     slug: 'fish-and-chill',
     name: 'Fish & Chill',
     storeTitle: { fr: 'Fish & Chill : pêche détente', en: 'Fish & Chill: Cozy Fishing' },
+    kicker: { fr: 'Pêche détente en pixel art', en: 'Cozy pixel-art fishing' },
     tagline: { fr: 'Posez la hache, prenez la canne', en: 'Put down the axe, pick up the rod' },
+    pitch: {
+      fr: 'Un bûcheron range sa hache et hérite de la canne d’Odette. Dix lieux qui vivent du matin à la nuit, 102 espèces à sortir de l’eau et une légende à percer : l’Esprit du lac.',
+      en: 'A lumberjack puts down the axe and inherits Odette’s rod. Ten places that live from dawn to night, 102 species to reel in and a legend to uncover: the Spirit of the Lake.',
+    },
+    stats: [
+      { value: '10', label: { fr: 'lieux de pêche', en: 'fishing spots' } },
+      { value: '102', label: { fr: 'espèces', en: 'species' } },
+      { value: '0', label: { fr: 'stress', en: 'stress' } },
+    ],
     short: {
       fr: 'Pêche détente en pixel art : 10 lieux, 102 espèces, une histoire et des légendes.',
       en: 'Cozy pixel-art fishing: 10 places, 102 species, a story and legends.',

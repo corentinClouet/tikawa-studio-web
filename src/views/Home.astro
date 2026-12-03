@@ -1,94 +1,234 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Logo from '../components/Logo.astro';
-import GameCard from '../components/GameCard.astro';
-import { games } from '../data/games';
-import { paths, type Lang } from '../i18n/ui';
+import Mascot from '../components/Mascot.astro';
+import Device from '../components/Device.astro';
+import { games, icon, shot, findGame } from '../data/games';
+import { paths, gamePath, type Lang } from '../i18n/ui';
 import { site } from '../data/site';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const other: Lang = lang === 'fr' ? 'en' : 'fr';
+
 const c = {
   fr: {
     title: 'Tikawa Studio',
-    description: 'Tikawa Studio crée des petits jeux mobiles familiaux, lisibles et accessibles : Takitik, Wild Wings et Fish & Chill, pour Android, iPhone et iPad.',
-    eyebrow: 'Studio indépendant de jeux mobiles',
-    h1a: 'Des petits jeux à partager,', h1b: 'comme un café', h1c: 'entre amis.',
-    lead: 'Nous faisons des jeux courts et doux pour Android, iPhone et iPad. On les lance en une seconde, on les lit sans plisser les yeux et on y joue seul ou en famille.',
-    ctaGames: 'Découvrir nos jeux', ctaStudio: 'Le studio',
-    gamesTitle: 'Nos jeux', gamesSub: 'Trois jeux, un même soin : gros boutons, textes lisibles et parties qui se jouent sans se presser.',
-    studioTitle: 'Le studio', studioSub: 'Un petit studio indépendant, en Mayenne, qui fabrique ses jeux avec le moteur libre Godot.',
-    values: [
-      ['Lisible', 'Grands caractères, contrastes élevés, thème clair et sombre. Chaque écran se comprend du premier coup d’œil.'],
-      ['Pour toute la famille', 'Des règles simples, des parties courtes, et des jeux qui se partagent autour de la table comme au téléphone.'],
-      ['Respectueux', 'Pas de compte obligatoire, vos parties restent sur votre téléphone, et la publicité se retire d’un achat unique quand le jeu le propose.'],
+    description: 'Tikawa Studio, studio indépendant en Mayenne, fait des jeux mobiles faciles à lire et à partager en famille : Takitik, Wild Wings et Fish & Chill.',
+    eyebrow: 'Studio indépendant de jeux mobiles · Mayenne',
+    h1: ['Petits jeux,', 'grands moments.'],
+    lead: 'Chez Tikawa, on fait des jeux mobiles qui démarrent en une seconde et se lisent sans chercher ses lunettes, pour jouer en famille. Sur Android, iPhone et iPad.',
+    ctaGames: 'Découvrir nos jeux', ctaStory: 'Notre histoire',
+    proof: ['Pas de compte à créer', 'Jouable hors ligne', 'Pensé pour toute la famille'],
+    sticker1: '3 jeux en route', sticker2: 'Fait main en Mayenne',
+    marquee: ['Gros caractères', 'Pas de compte à créer', 'Hors ligne', 'Pour toute la famille', 'Moteur libre Godot', 'Android · iPhone · iPad', 'Fait main en Mayenne'],
+    gamesEyebrow: 'Les jeux', gamesTitle: 'Un plateau, un cochon volant et un ponton.',
+    gamesLead: 'Takitik réunit la famille autour d’un jeu de pions en équipe, Wild Wings vous fait libérer des animaux en cage d’un seul doigt, et Fish & Chill vous installe au bout d’un ponton, canne en main. Les trois démarrent sans compte et se lisent sans effort.',
+    see: 'Découvrir', reelTitle: 'Les jeux en images', reelLead: 'Les écrans de Takitik, Wild Wings et Fish & Chill, tels qu’ils s’affichent sur un téléphone ou une tablette.',
+    reelHint: 'Faites défiler sur le côté pour voir les captures.',
+    storyEyebrow: 'Notre histoire', storyTitle: 'Des jeux pour toute la famille, grands-parents compris.',
+    story: [
+      'Tikawa est né de l’envie de faire des jeux auxquels on peut jouer avec ses parents, ses enfants ou ses grands-parents, qui se lancent vite et ne demandent ni compte ni abonnement.',
+      'Le nom vient de « p’tit kawa », un petit café en argot. D’où la mascotte, une tasse de café à moustache.',
     ],
-    ctaTitle: 'Une question, une idée de jeu ?', ctaText: 'Nous lisons tous les messages, des bugs aux suggestions.', ctaBtn: 'Nous écrire',
+    quote: '« Si un écran oblige à plisser les yeux, on le refait. »',
+    storyCta: 'Lire toute l’histoire',
+    promisesEyebrow: 'Nos promesses', promisesTitle: 'Ce qu’on vous promet dans chaque jeu.',
+    promises: [
+      ['Lisible par tous', 'Gros caractères, contrastes francs et boutons larges, prévus dès la première maquette.'],
+      ['On ouvre, on joue', 'Pas de compte à créer ni de tutoriel interminable : la première partie commence en quelques secondes.'],
+      ['Hors ligne', 'Dans le train ou chez mamie sans Wi-Fi, nos jeux se jouent sans connexion.'],
+      ['Sans abonnement', 'Nos jeux sont gratuits. Quand un jeu propose de retirer la pub, c’est un achat unique, et pour de bon.'],
+      ['Un petit studio', 'Installé en Mayenne. Nous relisons chaque écran dans chaque langue et répondons à chaque message.'],
+    ],
+    ctaTitle: 'Une idée, un bug, un petit mot ?',
+    ctaText: 'On lit tous les messages et on y répond.',
+    ctaBtn: 'Écrire au studio',
   },
   en: {
     title: 'Tikawa Studio',
-    description: 'Tikawa Studio makes small family-friendly mobile games that are easy to read and accessible: Takitik, Wild Wings and Fish & Chill, for Android, iPhone and iPad.',
-    eyebrow: 'Independent mobile game studio',
-    h1a: 'Small games to share,', h1b: 'like a coffee', h1c: 'with friends.',
-    lead: 'We make short, gentle games for Android, iPhone and iPad. They start in a second, read without squinting and play alone or with family.',
-    ctaGames: 'Discover our games', ctaStudio: 'The studio',
-    gamesTitle: 'Our games', gamesSub: 'Three games, the same care: big buttons, readable text and games you play at your own pace.',
-    studioTitle: 'The studio', studioSub: 'A small independent studio in Mayenne, France, building its games with the open-source Godot engine.',
-    values: [
-      ['Readable', 'Large print, strong contrast, light and dark themes. Every screen makes sense at first glance.'],
-      ['For the whole family', 'Simple rules, short games, and games you share around the table as easily as on a phone.'],
-      ['Respectful', 'No account required, your games stay on your phone, and ads go away with a one-time purchase when the game offers it.'],
+    description: 'Tikawa Studio, an independent studio in Mayenne, France, makes mobile games that are easy to read and to share with family: Takitik, Wild Wings and Fish & Chill.',
+    eyebrow: 'Independent mobile game studio · France',
+    h1: ['Small games,', 'big moments.'],
+    lead: 'At Tikawa, we make mobile games that start in a second and read without reaching for your glasses, so the whole family can play. On Android, iPhone and iPad.',
+    ctaGames: 'Discover our games', ctaStory: 'Our story',
+    proof: ['No account to create', 'Plays offline', 'Made for the whole family'],
+    sticker1: '3 games on the way', sticker2: 'Handmade in France',
+    marquee: ['Large print', 'No account to create', 'Offline', 'For the whole family', 'Open-source Godot engine', 'Android · iPhone · iPad', 'Handmade in France'],
+    gamesEyebrow: 'The games', gamesTitle: 'A board, a flying pig and a jetty.',
+    gamesLead: 'Takitik brings the family together around a team game of pawns, Wild Wings has you free caged animals with one finger, and Fish & Chill sits you at the end of a jetty, rod in hand. All three start without an account and read without effort.',
+    see: 'Discover', reelTitle: 'The games in pictures', reelLead: 'Screens from Takitik, Wild Wings and Fish & Chill, as they appear on a phone or tablet.',
+    reelHint: 'Scroll sideways to see the screenshots.',
+    storyEyebrow: 'Our story', storyTitle: 'Games for the whole family, grandparents included.',
+    story: [
+      'Tikawa started from the wish to make games you can play with your parents, your children or your grandparents, games that start fast and need no account and no subscription.',
+      'The name comes from “p’tit kawa”, French slang for a little coffee. Hence the mascot, a coffee cup with a moustache.',
     ],
-    ctaTitle: 'A question, a game idea?', ctaText: 'We read every message, from bug reports to suggestions.', ctaBtn: 'Write to us',
+    quote: '“If a screen makes you squint, we redo it.”',
+    storyCta: 'Read the whole story',
+    promisesEyebrow: 'Our promises', promisesTitle: 'What we promise in every game.',
+    promises: [
+      ['Readable by all', 'Large print, strong contrast and big buttons, planned from the first mock-up.'],
+      ['Open it, play', 'No account to create, no endless tutorial: your first game starts within seconds.'],
+      ['Offline', 'On the train or at grandma’s without Wi-Fi, our games play without a connection.'],
+      ['No subscription', 'Our games are free. When a game offers to remove ads, it is a one-time purchase, for good.'],
+      ['A small studio', 'Based in Mayenne, France. We check every screen in every language and answer every message.'],
+    ],
+    ctaTitle: 'An idea, a bug, a kind word?',
+    ctaText: 'We read every message and answer it.',
+    ctaBtn: 'Write to the studio',
   },
 }[lang];
+
+const ww = findGame('wild-wings')!;
+const tk = findGame('takitik')!;
+const fc = findGame('fish-and-chill')!;
+const heroShots = {
+  a: { src: shot(ww, ww.shots[0], lang), alt: ww.shots[0].alt[lang] },
+  b: { src: shot(tk, tk.shots[0], lang), alt: tk.shots[0].alt[lang] },
+  c: { src: shot(fc, fc.shots[0], lang), alt: fc.shots[0].alt[lang] },
+};
+// Screens shown next to each game, and the mixed reel further down.
+const featured = (slug: string) => {
+  const g = findGame(slug)!;
+  return (g.orientation === 'portrait' ? [g.shots[0], g.shots[2]] : [g.shots[1], g.shots[3]]).map((s) => ({ src: shot(g, s, lang), alt: s.alt[lang] }));
+};
+const reel = [0, 1, 2, 3, 4, 5].flatMap((i) => games.map((g) => g.shots[i] && { g, s: g.shots[i] })).filter(Boolean) as { g: typeof games[number]; s: typeof games[number]['shots'][number] }[];
+const icons = [
+  '<circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>',
+  '<path d="M5 3l14 9-14 9V3z"/>',
+  '<path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2-1.4M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8A15 15 0 0 0 10.7 5M12 20h.01"/>',
+  '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8zM7 7h.01"/>',
+  '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/>',
+];
 const org = {
   '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url,
   logo: new URL('/apple-touch-icon.png', site.url).href,
 };
 ---
 <Base lang={lang} title={c.title} description={c.description} altHref={paths.home[other]} jsonLd={[org]}>
-  <section class="hero">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="decor" aria-hidden="true"></div>
     <div class="wrap">
-      <span class="eyebrow">{c.eyebrow}</span>
-      <h1>{c.h1a} <em>{c.h1b}</em> {c.h1c}</h1>
-      <p class="lead">{c.lead}</p>
-      <div class="row">
-        <a class="btn btn-primary" href={paths.games[lang]}>{c.ctaGames}</a>
-        <a class="btn btn-ghost" href={paths.studio[lang]}>{c.ctaStudio}</a>
+      <div>
+        <p class="eyebrow">{c.eyebrow}</p>
+        <h1 id="hero-title">{c.h1[0]} <span class="hl">{c.h1[1]}</span></h1>
+        <p class="lead">{c.lead}</p>
+        <div class="btn-row">
+          <a class="btn btn-primary btn-lg" href="#jeux">{c.ctaGames}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+          <a class="btn btn-lg" href={paths.studio[lang]}>{c.ctaStory}</a>
+        </div>
+        <ul class="hero__proof chips" aria-label={lang === 'fr' ? 'En bref' : 'At a glance'}>
+          {c.proof.map((p) => <li class="chip">✓ {p}</li>)}
+        </ul>
+      </div>
+      <div class="stage">
+        <div class="stage__disc" aria-hidden="true"></div>
+        <Device src={heroShots.a.src} alt={heroShots.a.alt} class="phone--a" eager sizes="(min-width: 900px) 200px, 36vw" />
+        <Device src={heroShots.b.src} alt={heroShots.b.alt} class="phone--b" eager sizes="(min-width: 900px) 200px, 36vw" />
+        <Device src={heroShots.c.src} alt={heroShots.c.alt} kind="tablet" eager sizes="(min-width: 900px) 400px, 72vw" />
+        <Mascot animated />
+        <span class="sticker sticker--1" aria-hidden="true">{c.sticker1}</span>
+        <span class="sticker sticker--2" aria-hidden="true">{c.sticker2}</span>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="games-title">
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <ul>{c.marquee.map((m) => <li>{m}</li>)}</ul>
+      <ul>{c.marquee.map((m) => <li>{m}</li>)}</ul>
+    </div>
+  </div>
+
+  <section class="section" id="jeux" aria-labelledby="games-title">
     <div class="wrap">
-      <div class="h-row">
-        <Logo kind="games" class="h-logo" />
-        <div><h2 id="games-title">{c.gamesTitle}</h2><p class="sub">{c.gamesSub}</p></div>
+      <div class="section-head">
+        <p class="eyebrow">{c.gamesEyebrow}</p>
+        <h2 id="games-title">{c.gamesTitle}</h2>
+        <p class="lead">{c.gamesLead}</p>
       </div>
-      <ul class="game-grid" role="list">
-        {games.map((g, i) => <li><GameCard game={g} lang={lang} eager={i === 0} /></li>)}
-      </ul>
+      <div class="showcase">
+        {games.map((g, i) => (
+          <article class:list={['feature', 'reveal', `game--${g.slug}`]} aria-labelledby={`f-${g.slug}`}>
+            <div class="feature__text">
+              <p class="feature__kicker">{g.kicker[lang]}</p>
+              <div class="feature__head">
+                <Image src={icon(g)} alt="" width={144} height={144} class="feature__icon" loading={i === 0 ? 'eager' : 'lazy'} />
+                <h3 id={`f-${g.slug}`}>{g.name}</h3>
+              </div>
+              <p class="feature__tagline">{g.tagline[lang]}.</p>
+              <p class="feature__pitch">{g.pitch[lang]}</p>
+              <ul class="stats" role="list">
+                {g.stats.map((s) => <li><strong>{s.value}</strong><span>{s.label[lang]}</span></li>)}
+              </ul>
+              <div class="feature__foot">
+                <a class="btn btn-primary" href={gamePath(lang, g.slug)}>{c.see} {g.name}<span aria-hidden="true">→</span></a>
+                <span class="status">{g.status[lang]}</span>
+              </div>
+            </div>
+            <div class:list={['feature__media', { 'feature__media--landscape': g.orientation === 'landscape' }]}>
+              {featured(g.slug).map((f) => <Device src={f.src} alt={f.alt} kind={g.orientation === 'landscape' ? 'tablet' : 'phone'} />)}
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="section section-alt" aria-labelledby="studio-title">
+  <section class="section section--alt" aria-labelledby="reel-title">
     <div class="wrap">
-      <div class="h-row">
-        <Logo class="h-logo" />
-        <div><h2 id="studio-title">{c.studioTitle}</h2><p class="sub">{c.studioSub}</p></div>
+      <div class="section-head section-head--center">
+        <h2 id="reel-title">{c.reelTitle}</h2>
+        <p class="lead">{c.reelLead}</p>
       </div>
-      <ul class="values" role="list">
-        {c.values.map(([h, p]) => <li><h3>{h}</h3><p>{p}</p></li>)}
+    </div>
+    <ul class="reel" role="list" tabindex="0" aria-labelledby="reel-title" aria-describedby="reel-hint">
+      {reel.map(({ g, s }) => (
+        <li><Device src={shot(g, s, lang)} alt={`${g.name} : ${s.alt[lang]}`} kind={g.orientation === 'landscape' ? 'tablet' : 'phone'} /></li>
+      ))}
+    </ul>
+    <p id="reel-hint" class="reel-hint">{c.reelHint}</p>
+  </section>
+
+  <section class="section" aria-labelledby="story-title">
+    <div class="wrap story">
+      <div class="story__art reveal"><Mascot animated /></div>
+      <div>
+        <p class="eyebrow">{c.storyEyebrow}</p>
+        <h2 id="story-title">{c.storyTitle}</h2>
+        <div class="story__text">{c.story.map((p) => <p class="lead">{p}</p>)}</div>
+        <blockquote>{c.quote}</blockquote>
+        <a class="btn" href={paths.studio[lang]}>{c.storyCta} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="promises-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{c.promisesEyebrow}</p>
+        <h2 id="promises-title">{c.promisesTitle}</h2>
+      </div>
+      <ul class="bento" role="list">
+        {c.promises.map(([h, p], i) => (
+          <li class="reveal">
+            <span class="bento__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[i]} /></span>
+            <h3>{h}</h3>
+            <p>{p}</p>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
 
   <section class="section" aria-labelledby="cta-title">
     <div class="wrap">
-      <div class="cta-band">
+      <div class="cta reveal">
         <div><h2 id="cta-title">{c.ctaTitle}</h2><p>{c.ctaText}</p></div>
-        <a class="btn btn-primary" href={paths.contact[lang]}>{c.ctaBtn}</a>
+        <a class="btn btn-lg" href={paths.contact[lang]}>{c.ctaBtn}</a>
+        <Mascot />
       </div>
     </div>
   </section>

@@ -1,26 +1,36 @@
 ---
-import Logo from './Logo.astro';
-import { ui, paths, type Lang } from '../i18n/ui';
+import Brand from './Brand.astro';
+import { ui, paths, gamePath, type Lang } from '../i18n/ui';
+import { games } from '../data/games';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = ui[lang];
 ---
 <footer class="site-footer">
   <div class="wrap">
-    <div>
-      <a class="brand" href={paths.home[lang]} aria-label={t.homeLink}><Logo /> <span>Tikawa Studio</span></a>
-      <p>{t.footerTagline}</p>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href={paths.home[lang]} aria-label={t.homeLink}><Brand /></a>
+        <p>{t.footerTagline}</p>
+      </div>
+      <nav aria-labelledby="footer-games">
+        <h2 id="footer-games">{t.nav.games}</h2>
+        <ul>{games.map((g) => <li><a href={gamePath(lang, g.slug)}>{g.name}</a></li>)}</ul>
+      </nav>
+      <nav aria-labelledby="footer-studio">
+        <h2 id="footer-studio">{t.footerNav}</h2>
+        <ul>
+          <li><a href={paths.studio[lang]}>{t.nav.studio}</a></li>
+          <li><a href={paths.contact[lang]}>{t.nav.contact}</a></li>
+          <li><a href={paths.legal[lang]}>{t.legal}</a></li>
+          <li><a href={paths.privacy[lang]}>{t.privacy}</a></li>
+        </ul>
+      </nav>
     </div>
-    <nav aria-label={t.footerNav}>
-      <h2>{t.footerNav}</h2>
-      <ul>
-        <li><a href={paths.games[lang]}>{t.nav.games}</a></li>
-        <li><a href={paths.studio[lang]}>{t.nav.studio}</a></li>
-        <li><a href={paths.contact[lang]}>{t.nav.contact}</a></li>
-        <li><a href={paths.legal[lang]}>{t.legal}</a></li>
-        <li><a href={paths.privacy[lang]}>{t.privacy}</a></li>
-      </ul>
-    </nav>
-    <p class="copyright">© 2026 Tikawa Studio</p>
+    <p class="footer-big" aria-hidden="true">tikawa</p>
+    <div class="footer-legal">
+      <p>© 2026 Tikawa Studio · {t.madeIn}</p>
+      <p>{t.noTracker}</p>
+    </div>
   </div>
 </footer>

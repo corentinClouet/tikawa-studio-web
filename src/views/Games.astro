@@ -7,16 +7,19 @@ interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const other: Lang = lang === 'fr' ? 'en' : 'fr';
 const c = {
-  fr: { title: 'Nos jeux', description: 'Takitik, Wild Wings et Fish & Chill : les jeux mobiles de Tikawa Studio pour Android, iPhone et iPad.', lead: 'Un jeu de pions en équipe, un jeu d’arcade pour sauver des animaux et un jeu de pêche pour souffler. Choisissez votre fiche.' },
-  en: { title: 'Our games', description: 'Takitik, Wild Wings and Fish & Chill: the mobile games of Tikawa Studio for Android, iPhone and iPad.', lead: 'A team game of pawns, an arcade game to rescue animals and a fishing game to unwind. Pick one to learn more.' },
+  fr: { title: 'Nos jeux', description: 'Takitik, Wild Wings et Fish & Chill : les jeux mobiles de Tikawa Studio pour Android, iPhone et iPad.', eyebrow: 'Nos jeux', h1: 'Choisissez votre prochain bon moment.', lead: 'Un jeu de pions en équipe, un jeu d’arcade où l’on sauve des animaux et un jeu de pêche pour souffler. Les trois sont gratuits et se jouent sans compte.' },
+  en: { title: 'Our games', description: 'Takitik, Wild Wings and Fish & Chill: the mobile games of Tikawa Studio for Android, iPhone and iPad.', eyebrow: 'Our games', h1: 'Pick your next good time.', lead: 'A team game of pawns, an arcade game where you rescue animals and a fishing game to unwind. All three are free and need no account.' },
 }[lang];
 ---
 <Base lang={lang} title={c.title} description={c.description} altHref={paths.games[other]} current="games">
+  <header class="page-head">
+    <div class="decor" aria-hidden="true"></div>
+    <div class="wrap"><p class="eyebrow">{c.eyebrow}</p><h1>{c.h1}</h1><p class="lead">{c.lead}</p></div>
+  </header>
   <div class="wrap">
-    <header class="page-head"><h1>{c.title}</h1><p>{c.lead}</p></header>
     <ul class="game-grid" role="list">
       {games.map((g, i) => <li><GameCard game={g} lang={lang} headingLevel="h2" eager={i < 2} /></li>)}
     </ul>
-    <div class="section" />
   </div>
+  <div class="section"></div>
 </Base>
