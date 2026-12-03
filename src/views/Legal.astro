@@ -12,7 +12,7 @@ const c = {
   fr: { title: 'Mentions légales', description: 'Mentions légales du site tikawa-studio.fr : éditeur, hébergeur et propriété intellectuelle.', editor: 'Éditeur du site', name: 'Nom ou raison sociale', status: 'Statut et immatriculation', address: 'Adresse', director: 'Directeur ou directrice de la publication', contact: 'Contact', host: 'Hébergement', ip: 'Propriété intellectuelle', ipText: 'Les textes, logos, images et captures des jeux présents sur ce site appartiennent à Tikawa Studio. Toute reproduction sans autorisation est interdite. Google Play est une marque de Google LLC, App Store est une marque d’Apple Inc.', data: 'Données personnelles', dataText: 'Ce site ne collecte aucune donnée personnelle. Les détails sont dans la page', privacy: 'Confidentialité' },
   en: { title: 'Legal notice', description: 'Legal notice of tikawa-studio.fr: publisher, host and intellectual property.', editor: 'Publisher', name: 'Name or company name', status: 'Legal status and registration', address: 'Address', director: 'Publication director', contact: 'Contact', host: 'Hosting', ip: 'Intellectual property', ipText: 'The texts, logos, pictures and game screenshots on this site belong to Tikawa Studio. Any reproduction without permission is forbidden. Google Play is a trademark of Google LLC, App Store is a trademark of Apple Inc.', data: 'Personal data', dataText: 'This site collects no personal data. Details are on the page', privacy: 'Privacy' },
 }[lang];
-const rows: [string, string][] = [[c.name, p.name], [c.status, p.status], [c.address, p.address], [c.director, p.director], [c.contact, site.contactEmail]];
+const rows: [string, string][] = [[c.name, p.name], [c.status, p.status[lang]], [c.address, p.address], [c.director, p.director], [c.contact, site.contactEmail]];
 ---
 <Base lang={lang} title={c.title} description={c.description} altHref={paths.legal[other]}>
   <div class="wrap">
@@ -23,7 +23,7 @@ const rows: [string, string][] = [[c.name, p.name], [c.status, p.status], [c.add
         {rows.map(([k, val]) => <div><dt>{k}</dt><dd>{isTodo(val) ? <span class="todo">{v(val)}</span> : val}</dd></div>)}
       </dl>
       <h2>{c.host}</h2>
-      <p>{site.host.name}, {site.host.address}. <a href={site.host.url} rel="noopener">GitHub Pages</a></p>
+      <p>{site.host.name}, {site.host.address[lang]}. <a href={site.host.url} rel="noopener">GitHub Pages</a></p>
       <h2>{c.ip}</h2>
       <p>{c.ipText}</p>
       <h2>{c.data}</h2>
